@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>911 Dispatch</title><meta name="theme-color" content="#070d1a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><style>:root{--bg:#070d1a;--panel:#0d1b33;--panel2:#12274a;--line:#1f3a6b;--text:#dbe8ff;--dim:#7f98c4;--blue:#2f7bff;--red:#ff3b4e;--green:#2ee59d;--amber:#ffb020;--police:#3b82f6;--fire:#ff5a36;--medical:#22d3a6}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>911 Dispatch</title><meta name="theme-color" content="#070d1a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><style>:root{--bg:#070d1a;--panel:#0d1b33;--panel2:#12274a;--line:#1f3a6b;--text:#dbe8ff;--dim:#7f98c4;--blue:#2f7bff;--red:#ff3b4e;--green:#2ee59d;--amber:#ffb020;--police:#3b82f6;--fire:#ff5a36;--medical:#22d3a6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.35 ui-sans-serif,"Segoe UI",Roboto,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none}
 button,input,select{font:inherit;color:inherit}
@@ -263,6 +263,44 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
  .tv-anchor{--ah:min(26cqh,200px)}
  .tv-sub{font-size:clamp(12px,2.6cqh,18px)!important;--sh:clamp(80px,17cqh,130px)}
 }
+
+/* tutorial */
+#tut{position:fixed;inset:0;z-index:900}
+.tut-ring{position:fixed;border:3px solid #ffd166;border-radius:12px;box-shadow:0 0 0 9999px rgba(2,6,14,.78),0 0 22px #ffd166;animation:tutp 1.2s infinite alternate;pointer-events:none;transition:all .25s}
+@keyframes tutp{from{border-color:#ffd166}to{border-color:#fff}}
+.tut-card{position:fixed;width:min(420px,calc(100vw - 16px));background:linear-gradient(#142b57,#0c1d3e);border:2px solid #4a8bf0;border-radius:14px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.6);color:#dbe8ff;max-height:calc(100vh - 16px);overflow:auto}
+.tut-card h3{margin:2px 0 6px;font-size:clamp(15px,4.5vh,19px);color:#fff}.tut-card p{margin:0 0 12px;font-size:clamp(12px,3.6vh,15px);line-height:1.45}
+.tut-step{float:right;font-size:11px;color:#7f98c4;font-weight:700}
+.tut-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.tut-btns .btn{min-height:36px}
+.tut-tip{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:10px;max-width:min(560px,94%);background:linear-gradient(#142b57,#0c1d3e);border:2px solid #ffd166;border-radius:12px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.6);animation:tutin .35s}
+@keyframes tutin{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+.tut-ico{font-size:26px}.tut-tx{display:flex;flex-direction:column;gap:2px;font-size:clamp(11px,3.2vh,14px);line-height:1.35}.tut-tx b{color:#ffd166}
+.tut-row{display:flex;gap:12px;align-items:flex-start}.tut-col{flex:1;min-width:0}
+.tut-av{flex:none;width:clamp(64px,20vh,96px);aspect-ratio:200/220;background:radial-gradient(circle at 50% 40%,#1d3f7d,#0a1a3a);border-radius:12px;border:2px solid #4a8bf0;overflow:hidden}.tut-av svg{width:100%;height:100%;display:block}
+.tut-av.sm{width:clamp(48px,14vh,68px)}
+.tut-av .eye{animation:tvblink 4.2s infinite}
+.tut-av .m-o{display:none;transform-box:fill-box;transform-origin:center}.tut-av.talk .m-c{display:none}.tut-av.talk .m-o{display:block;animation:tvmouth .24s infinite alternate}
+.tut-av.talk{animation:tvtalk .32s infinite alternate}
+
+/* conquistas */
+.ach-toast{position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:950;display:flex;align-items:center;gap:12px;min-width:min(380px,92vw);max-width:94vw;padding:10px 16px;border-radius:14px;background:linear-gradient(#18325f,#0c1d3e);border:2px solid var(--rc,#ffd166);box-shadow:0 10px 40px rgba(0,0,0,.65),0 0 30px var(--rc,#ffd166);animation:achin .5s cubic-bezier(.2,1.4,.4,1);color:#fff}
+.ach-toast.bronze{--rc:#cd8a4b}.ach-toast.silver{--rc:#c5d0e0}.ach-toast.gold{--rc:#ffd166}.ach-toast.plat{--rc:#7ff0ff}
+.ach-toast.out{animation:achout .5s forwards}
+@keyframes achin{from{opacity:0;transform:translate(-50%,-40px) scale(.8)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes achout{to{opacity:0;transform:translate(-50%,-30px)}}
+.ach-toast .ach-ic{font-size:36px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#2a4c8f,#0a1a3a);border:2px solid var(--rc);animation:achspin 1s}
+@keyframes achspin{from{transform:rotateY(360deg)}to{transform:none}}
+.ach-toast .ach-tx{display:flex;flex-direction:column;gap:1px;font-size:13px}.ach-toast small{color:var(--rc);font-weight:800;letter-spacing:.06em;font-size:10px}.ach-toast b{font-size:17px}.ach-toast span{color:#9fc2ff}
+.ach-head{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.ach-big{font:800 28px sans-serif;color:#fff}.ach-big small{font-size:13px;color:#7f98c4;margin-left:10px}
+.ach-bar,.ach-pb{display:block;height:9px;border-radius:6px;background:#0a1730;border:1px solid #1f3a6b;overflow:hidden;position:relative}.ach-bar u,.ach-pb u{display:block;height:100%;background:linear-gradient(90deg,#2f7bff,#2ee59d);text-decoration:none}
+.ach-medals{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:700}
+.ach-tabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ach-card{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:#0d1b33;border:1px solid #1f3a6b;border-left:4px solid var(--rc)}
+.ach-card.lock{opacity:.62;filter:grayscale(.55)}.ach-card.got{background:linear-gradient(#142b57,#0d1b33);box-shadow:0 0 14px color-mix(in srgb,var(--rc) 30%,transparent)}
+.ach-card .ach-ic{font-size:28px;width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#07122b;border:2px solid var(--rc)}
+.ach-card .ach-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.ach-card b{font-size:14px;color:#fff}.ach-card span{font-size:12px;color:#9fb6dd;line-height:1.3}.ach-card em{font-size:11px;color:var(--rc);font-style:normal;font-weight:700}
+.ach-pb{height:12px;margin-top:3px}.ach-pb s{position:absolute;inset:0;font:700 9px/12px sans-serif;text-align:center;color:#fff;text-decoration:none}
 
 :root{color-scheme:dark}html,body{margin:0;background:#070d1a}#app{padding-top:env(safe-area-inset-top)}
 </style></head><body><div id="app">
@@ -1122,12 +1160,12 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   // POLÍCIA
   def('assalto_loja', 'police', ['Assalto a loja', 'Roubo em estabelecimento'], ['store', 'fuel', 'mall'], [2, 4], 1, 10, { police: [2, 4] }, [18, 34], 'perseguicao', ['Acabaram de assaltar a loja onde trabalho! Os caras estão armados!', 'Tem um homem de capuz na loja exigindo o dinheiro do caixa!', 'Estão roubando o mercadinho agora, estou escondido atrás do balcão!']);
   def('invasao_residencia', 'police', ['Invasão de residência'], ['house', 'apartment'], [2, 4], 1, 8, { police: [2, 4] }, [20, 36], 'agressao', ['Tem alguns homens batendo na minha porta! Estou com muito medo!', 'Alguém quebrou a janela dos fundos e está dentro da minha casa!', 'Ouvi barulho na sala... tem alguém dentro de casa!']);
-  def('briga_rua', 'police', ['Briga de rua'], ['bar', 'park', 'store', 'street'], [1, 3], 1, 10, { police: [2, 3] }, [12, 24], 'agressao', ['Tem uma briga feia aqui em frente ao bar, estão se batendo!', 'Dois grupos brigando na rua, tem gente caída!', 'Uma confusão enorme na calçada, estão jogando garrafas!']);
-  def('agressao', 'police', ['Agressão'], ['street', 'park', 'bar', 'house'], [2, 4], 1, 6, { police: [2, 3] }, [14, 26], 'ferimento_grave', ['Um homem está batendo numa mulher na rua! Façam alguma coisa!', 'Fui agredido e roubado, estou sangrando!', 'Estão espancando um rapaz aqui na esquina!']);
+  def('briga_rua', 'police', ['Briga de rua'], ['bar', 'park', 'store', 'street'], [1, 3], 1, 10, { police: [2, 3] }, [12, 24], 'agressao', ['Tem uma briga feia aqui na frente, estão se batendo!', 'Dois grupos brigando na rua, tem gente caída!', 'Uma confusão enorme na calçada, estão jogando garrafas!']);
+  def('agressao', 'police', ['Agressão'], ['street', 'park', 'bar'], [2, 4], 1, 6, { police: [2, 3] }, [14, 26], 'ferimento_grave', ['Um homem está batendo numa mulher na rua! Façam alguma coisa!', 'Fui agredido e roubado, estou sangrando!', 'Estão espancando um rapaz aqui na esquina!']);
   def('pessoa_suspeita', 'police', ['Pessoa suspeita'], ['house', 'store', 'school', 'apartment'], [1, 2], 1, 8, { police: [2, 2] }, [10, 18], 'invasao_residencia', ['Tem um homem estranho rondando os carros aqui da rua há meia hora.', 'Um sujeito está olhando pelas janelas das casas, parece suspeito.', 'Tem alguém de máscara parado na frente do prédio, bem esquisito.']);
   def('perseguicao', 'police', ['Perseguição'], ['street'], [3, 5], 2, 4, { police: [3, 4] }, [14, 26], 'acidente_transito', ['Um carro em alta velocidade passou furando sinal, pegaram ele?!', 'Estou vendo um carro fugindo e outro atirando atrás dele!']);
   def('sequestro', 'police', ['Sequestro'], ['street', 'house', 'park'], [4, 5], 3, 2, { police: [4, 6] }, [30, 50], 'disparos', ['Levaram minha filha à força para dentro de uma van! Foi agora!', 'Um homem arrastou uma mulher para dentro de um carro preto!'], { prefer: { police: 'tatica' } });
-  def('vandalismo', 'police', ['Vandalismo'], ['store', 'school', 'park', 'bar'], [1, 2], 1, 8, { police: [2, 2] }, [10, 18], null, ['Tem um grupo quebrando vidros e pichando tudo aqui!', 'Estão destruindo as lixeiras e carros aqui na praça.']);
+  def('vandalismo', 'police', ['Vandalismo'], ['store', 'school', 'park', 'bar'], [1, 2], 1, 8, { police: [2, 2] }, [10, 18], null, ['Tem um grupo quebrando vidros e pichando tudo aqui!', 'Estão destruindo lixeiras e carros aqui por perto.']);
   def('roubo_veiculo', 'police', ['Roubo de veículo'], ['street', 'house', 'fuel'], [2, 3], 1, 7, { police: [2, 3] }, [12, 22], 'perseguicao', ['Levaram meu carro! Um cara apontou uma arma e saiu dirigindo!', 'Estão arrombando um carro no estacionamento agora mesmo.']);
   def('violencia_domestica', 'police', ['Violência doméstica'], ['house', 'apartment'], [3, 4], 2, 5, { police: [2, 4] }, [16, 28], 'ferimento_grave', ['(sussurrando) meu marido está quebrando tudo, tenho medo...', 'Os vizinhos estão gritando e batendo, parece que vai acabar mal.']);
   def('disparos', 'police', ['Disparos'], ['street', 'bar', 'park', 'house'], [3, 5], 3, 4, { police: [3, 5] }, [18, 32], 'ferimento_grave', ['Tiros! Ouvi vários tiros na rua de baixo!', 'Tem gente atirando aqui no bairro, todo mundo correndo!']);
@@ -1139,18 +1177,18 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   def('ameaca_bomba', 'police', ['Ameaça de bomba'], ['school', 'mall', 'bank'], [4, 5], 5, 1, { police: [5, 6] }, [30, 50], null, ['Recebemos uma ligação anônima dizendo que há uma bomba no prédio!', 'Achamos uma mochila abandonada com fios aparecendo.'], { prefer: { police: 'tatica' } });
   // MÉDICAS
   def('acidente_transito', 'medical', ['Acidente de trânsito'], ['street'], [2, 4], 1, 10, { medical: [2, 4], police: [0, 2] }, [14, 26], 'incendio_veiculo', ['Teve uma batida feia aqui no cruzamento, tem gente presa nos carros!', 'Um carro bateu num poste, o motorista está desacordado.']);
-  def('desmaio', 'medical', ['Pessoa desmaiada'], ['store', 'mall', 'park', 'street', 'bar'], [1, 2], 1, 8, { medical: [2, 2] }, [10, 18], 'parada_cardiaca', ['Um senhor desmaiou aqui na fila e não acorda!', 'Uma moça caiu na praça e não responde.']);
+  def('desmaio', 'medical', ['Pessoa desmaiada'], ['store', 'mall', 'park', 'street', 'bar'], [1, 2], 1, 8, { medical: [2, 2] }, [10, 18], 'parada_cardiaca', ['Um senhor desmaiou aqui perto e não acorda!', 'Uma moça caiu na praça e não responde.']);
   def('parada_cardiaca', 'medical', ['Parada cardíaca'], ['house', 'apartment', 'store', 'park'], [4, 5], 2, 3, { medical: [2, 3] }, [12, 20], null, ['Meu pai caiu no chão e não está respirando!', 'Ele parou de respirar! Ajudem!'], { prefer: { medical: 'avancado' } });
-  def('ferimento_grave', 'medical', ['Ferimento grave'], ['street', 'house', 'factory', 'bar'], [3, 4], 1, 6, { medical: [2, 3] }, [14, 24], 'parada_cardiaca', ['Ele se cortou feio e tem muito sangue!', 'Um operário caiu da escada, tem osso aparecendo!']);
+  def('ferimento_grave', 'medical', ['Ferimento grave'], ['street', 'house', 'factory', 'bar'], [3, 4], 1, 6, { medical: [2, 3] }, [14, 24], 'parada_cardiaca', ['Ele se cortou feio e tem muito sangue!', 'Um homem caiu de uma escada, tem osso aparecendo!']);
   def('emergencia_domestica', 'medical', ['Emergência doméstica'], ['house', 'apartment'], [1, 3], 1, 7, { medical: [2, 2] }, [10, 20], 'mal_subito', ['Minha mãe caiu no banheiro e não consegue levantar!', 'Meu filho engasgou, está ficando roxo!']);
   def('mal_subito', 'medical', ['Pessoa passando mal'], ['house', 'store', 'park', 'street', 'church'], [1, 3], 1, 9, { medical: [2, 2] }, [10, 18], 'desmaio', ['Estou com uma dor forte no peito e tontura...', 'Minha esposa está passando muito mal, suando frio e pálida.']);
   def('parto', 'medical', ['Parto em andamento'], ['house', 'apartment', 'street'], [3, 3], 2, 3, { medical: [2, 3] }, [16, 26], null, ['Minha esposa vai ter o bebê agora, contrações a cada dois minutos!', 'A bolsa estourou! O bebê vai nascer!']);
-  def('queda_idoso', 'medical', ['Idoso caído'], ['house', 'apartment', 'park'], [1, 3], 1, 6, { medical: [2, 2] }, [10, 18], 'ferimento_grave', ['Minha avó caiu da escada e está gemendo de dor.', 'Um idoso escorregou na calçada e não consegue se mexer.']);
+  def('queda_idoso', 'medical', ['Idoso caído'], ['house', 'apartment', 'park'], [1, 3], 1, 6, { medical: [2, 2] }, [10, 18], 'ferimento_grave', ['Minha avó caiu e está gemendo de dor, não consegue levantar.', 'Um idoso escorregou na calçada e não consegue se mexer.']);
   def('overdose', 'medical', ['Overdose'], ['street', 'park', 'bar', 'apartment'], [3, 4], 3, 3, { medical: [2, 3] }, [12, 22], 'parada_cardiaca', ['Meu amigo tomou algo e não acorda, está azul!', 'Tem um rapaz caído, parece overdose!']);
-  def('afogamento', 'medical', ['Afogamento'], ['port', 'park'], [4, 5], 3, 2, { medical: [2, 3], fire: [0, 3] }, [16, 26], null, ['Um menino caiu na água e não voltou à superfície!', 'Alguém está se afogando perto do cais!']);
+  def('afogamento', 'medical', ['Afogamento'], ['port', 'dock'], [4, 5], 3, 2, { medical: [2, 3], fire: [0, 3] }, [16, 26], null, ['Um menino caiu na água e não voltou à superfície!', 'Alguém está se afogando perto do cais!']);
   // BOMBEIROS
   def('incendio_residencial', 'fire', ['Incêndio residencial'], ['house', 'apartment'], [2, 5], 1, 8, { fire: [3, 6], medical: [0, 2] }, [22, 40], 'resgate', ['Minha casa está pegando fogo! Tem fumaça por todo lado!', 'O prédio ao lado está em chamas, tem gente na janela!']);
-  def('incendio_comercial', 'fire', ['Incêndio comercial'], ['store', 'factory', 'warehouse', 'mall', 'bar'], [3, 5], 2, 5, { fire: [4, 7], medical: [0, 2] }, [26, 46], 'acidente_estrutural', ['A loja está pegando fogo, as chamas passaram pro teto!', 'Um incêndio enorme no galpão, fumaça preta subindo!']);
+  def('incendio_comercial', 'fire', ['Incêndio comercial'], ['store', 'factory', 'warehouse', 'mall', 'bar'], [3, 5], 2, 5, { fire: [4, 7], medical: [0, 2] }, [26, 46], 'acidente_estrutural', ['O estabelecimento está pegando fogo, as chamas passaram pro teto!', 'Um incêndio enorme aqui do lado, fumaça preta subindo!']);
   def('incendio_veiculo', 'fire', ['Veículo em chamas'], ['street', 'fuel'], [1, 3], 1, 7, { fire: [3, 3] }, [10, 18], null, ['Um carro está pegando fogo no meio da rua!', 'O ônibus começou a soltar fumaça e agora está em chamas!']);
   def('barricada_chamas', 'fire', ['Barricada em chamas'], ['street'], [3, 4], 3, 0, { fire: [3, 4], police: [2, 3] }, [18, 30], 'incendio_comercial', ['Botaram fogo numa barricada de pneus bem no meio da avenida!', 'Lixeiras, pneus e paletes pegando fogo, a multidão está em volta!']);
   def('resgate', 'fire', ['Resgate'], ['house', 'apartment', 'factory', 'street'], [2, 4], 1, 6, { fire: [3, 4], medical: [1, 2] }, [18, 32], null, ['Tem uma pessoa presa nas ferragens, ajudem!', 'Um homem ficou preso no poço do elevador!']);
@@ -1161,23 +1199,23 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   def('resgate_animal', 'fire', ['Resgate de animal'], ['house', 'park'], [1, 1], 1, 4, { fire: [3, 3] }, [8, 14], null, ['Meu gato está preso no alto da árvore e não consegue descer!', 'Um cachorro caiu num buraco e está chorando.']);
 
   // ---- LITORAL, SERRA, CAMPO E LAGOS (a partir do dia 3) ----
-  def('afogamento_praia', 'medical', ['Afogamento na praia', 'Banhista em perigo'], ['beach', 'lake', 'dock'], [3, 5], 3, 5, { medical: [2, 3], fire: [0, 3] }, [16, 26], null, ['Tem um banhista sendo arrastado pela correnteza, não consegue voltar!', 'Uma criança sumiu na água, os pais estão desesperados!', 'Alguém está se afogando perto da arrebentação!']);
-  def('insolacao', 'medical', ['Insolação', 'Turista passando mal'], ['beach', 'trail', 'camp', 'kiosk'], [1, 3], 3, 5, { medical: [2, 2] }, [10, 18], 'desmaio', ['Um turista desmaiou na areia, está muito vermelho e confuso!', 'Uma moça passou mal com o calor e não consegue levantar.']);
+  def('afogamento_praia', 'medical', ['Afogamento na praia', 'Banhista em perigo'], ['beach', 'lake', 'dock'], [3, 5], 3, 5, { medical: [2, 3], fire: [0, 3] }, [16, 26], null, ['Tem um banhista sendo arrastado pela correnteza, não consegue voltar!', 'Uma criança sumiu na água, os pais estão desesperados!', 'Alguém está se afogando, longe da margem!']);
+  def('insolacao', 'medical', ['Insolação', 'Turista passando mal'], ['beach', 'trail', 'camp', 'kiosk'], [1, 3], 3, 5, { medical: [2, 2] }, [10, 18], 'desmaio', ['Um turista desmaiou com o calor, está muito vermelho e confuso!', 'Uma moça passou mal com o calor e não consegue levantar.']);
   def('briga_praia', 'police', ['Briga na praia'], ['beach', 'kiosk'], [1, 3], 3, 5, { police: [2, 3] }, [12, 22], 'agressao', ['Tem uma briga enorme aqui no quiosque, estão jogando cadeiras!', 'Dois grupos brigando na areia, tem criança por perto!']);
-  def('furto_quiosque', 'police', ['Furto em quiosque', 'Roubo a turistas'], ['kiosk', 'hotel', 'beach'], [1, 2], 3, 4, { police: [2, 2] }, [10, 18], 'assalto_loja', ['Levaram a bolsa dos turistas na areia, o cara correu pra trás do quiosque!', 'Arrombaram o quiosque durante a noite!']);
-  def('resgate_trilha', 'fire', ['Turista perdido na trilha', 'Escalador preso'], ['trail', 'lookout', 'camp'], [2, 4], 4, 4, { fire: [3, 4], medical: [1, 2] }, [20, 34], null, ['Estou perdido na trilha, anoitecendo e machuquei o tornozelo!', 'Meu amigo escorregou numa pedra e ficou preso na encosta!', 'Um grupo de escoteiros não voltou da trilha!']);
+  def('furto_quiosque', 'police', ['Furto em quiosque', 'Roubo a turistas'], ['kiosk', 'hotel', 'beach'], [1, 2], 3, 4, { police: [2, 2] }, [10, 18], 'assalto_loja', ['Levaram a bolsa dos turistas na areia, o cara correu pra trás do quiosque!', 'Arrombaram o estabelecimento e levaram o caixa, o ladrão ainda está por aqui!']);
+  def('resgate_trilha', 'fire', ['Turista perdido na trilha', 'Escalador preso'], ['trail', 'lookout', 'camp'], [2, 4], 4, 4, { fire: [3, 4], medical: [1, 2] }, [20, 34], null, ['Estou perdido na trilha, sem sinal e machuquei o tornozelo!', 'Meu amigo escorregou numa pedra e ficou preso na encosta!', 'Um grupo de escoteiros não voltou da trilha!']);
   def('incendio_floresta', 'fire', ['Incêndio florestal'], ['trail', 'camp', 'cabin', 'lookout'], [3, 5], 5, 3, { fire: [4, 7], medical: [0, 2] }, [26, 44], 'incendio_residencial', ['A mata está pegando fogo na encosta e o vento está empurrando as chamas!', 'Fumaça enorme subindo da serra, o fogo está perto das cabanas!']);
   def('deslizamento', 'fire', ['Deslizamento de terra'], ['cabin', 'trail', 'house', 'camp'], [3, 5], 6, 2, { fire: [4, 6], medical: [2, 3] }, [28, 46], null, ['A encosta desabou em cima da cabana! Tem gente soterrada!', 'Um deslizamento fechou a estrada e atingiu uma casa!']);
   def('animal_selvagem', 'fire', ['Animal selvagem', 'Cobra em residência'], ['cabin', 'camp', 'farm', 'trail', 'house'], [1, 3], 4, 4, { fire: [3, 3] }, [10, 18], null, ['Tem uma cobra enorme enrolada na porta da cabana!', 'Um animal selvagem entrou no acampamento, estamos trancados no carro!', 'Apareceu um bicho estranho no galinheiro, está atacando tudo!']);
-  def('acidente_barco', 'medical', ['Acidente de barco', 'Lancha emborcada'], ['lake', 'dock', 'beach'], [3, 5], 5, 3, { medical: [2, 4], fire: [2, 3] }, [18, 30], null, ['Uma lancha bateu num pier e virou, tem gente na água!', 'O barco de passeio está afundando no lago, tem crianças a bordo!']);
+  def('acidente_barco', 'medical', ['Acidente de barco', 'Lancha emborcada'], ['lake', 'dock', 'beach'], [3, 5], 5, 3, { medical: [2, 4], fire: [2, 3] }, [18, 30], null, ['Uma lancha bateu num pier e virou, tem gente na água!', 'O barco de passeio está afundando, tem crianças a bordo!']);
   def('incendio_celeiro', 'fire', ['Incêndio em celeiro'], ['farm'], [2, 4], 4, 4, { fire: [3, 5] }, [20, 34], 'incendio_floresta', ['O celeiro está pegando fogo, tem feno e animais lá dentro!', 'Fogo na fazenda! O vento está levando para a plantação!']);
-  def('roubo_gado', 'police', ['Roubo de gado', 'Invasão de fazenda'], ['farm'], [1, 3], 4, 4, { police: [2, 3] }, [14, 26], 'invasao_residencia', ['Levaram metade do gado de madrugada, a cerca foi cortada!', 'Tem uns homens estranhos rondando a fazenda com um caminhão.']);
+  def('roubo_gado', 'police', ['Roubo de gado', 'Invasão de fazenda'], ['farm'], [1, 3], 4, 4, { police: [2, 3] }, [14, 26], 'invasao_residencia', ['Levaram metade do gado hoje cedo, a cerca foi cortada!', 'Tem uns homens estranhos rondando a fazenda com um caminhão.']);
   def('acidente_trator', 'medical', ['Acidente com trator', 'Ferido na lavoura'], ['farm'], [3, 4], 4, 3, { medical: [2, 3], fire: [0, 3] }, [16, 28], 'parada_cardiaca', ['O trator tombou em cima do meu marido na lavoura!', 'Um peão ficou preso na colheitadeira, está gritando!']);
 
   // ---- NATAL (só aparecem durante a Época de Natal) ----
   def('incendio_arvore', 'fire', ['Árvore de Natal em chamas'], ['house', 'apartment'], [2, 4], 3, 6, { fire: [3, 5], medical: [0, 2] }, [16, 28], 'incendio_residencial', ['A árvore de Natal pegou fogo e a sala toda está em chamas!', 'Foram as luzinhas da árvore, o fogo já chegou nas cortinas!'], { xmas: true });
   def('luzes_curto', 'fire', ['Curto nas luzes de Natal'], ['store', 'mall', 'house', 'apartment'], [1, 3], 3, 6, { fire: [3, 3] }, [10, 18], 'incendio_comercial', ['A decoração de Natal da fachada deu curto, estão saindo faíscas!', 'As luzes pisca-pisca estão soltando fumaça!'], { xmas: true });
-  def('queda_luzes', 'medical', ['Queda ao pendurar luzes'], ['house', 'apartment'], [2, 3], 3, 6, { medical: [2, 2] }, [10, 18], 'ferimento_grave', ['Meu marido caiu do telhado pendurando as luzes de Natal!', 'Meu pai despencou da escada enquanto decorava a casa!'], { xmas: true });
+  def('queda_luzes', 'medical', ['Queda ao pendurar luzes'], ['house', 'apartment'], [2, 3], 3, 6, { medical: [2, 2] }, [10, 18], 'ferimento_grave', ['Meu marido caiu da escada pendurando as luzes de Natal!', 'Meu pai despencou da escada enquanto decorava a casa!'], { xmas: true });
   def('papai_noel', 'medical', ['Papai Noel passando mal', 'Noel desmaiado'], ['mall', 'park', 'store'], [1, 2], 3, 5, { medical: [2, 2] }, [8, 14], 'desmaio', ['O Papai Noel desmaiou na frente das crianças! Deve ser o calor da fantasia!', 'Nosso Papai Noel passou mal no meio da fila de fotos!'], { xmas: true });
   def('intoxicacao_ceia', 'medical', ['Intoxicação na ceia'], ['house', 'apartment'], [2, 4], 3, 5, { medical: [2, 3] }, [14, 24], 'mal_subito', ['A família toda passou mal depois da ceia, estão vomitando!', 'Comeram o peru e agora metade da mesa está com dor forte!'], { xmas: true });
   def('furto_presentes', 'police', ['Roubo de presentes', 'Furto de encomendas'], ['street', 'mall', 'store', 'house'], [1, 3], 3, 7, { police: [2, 2] }, [10, 18], 'assalto_loja', ['Roubaram todos os presentes do porta-malas do meu carro!', 'Levaram as encomendas de Natal da porta da loja!'], { xmas: true });
@@ -1708,7 +1746,7 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
       case 'panic': return pick(['Meu Deus! ', 'Socorro! ', 'Pelo amor de Deus! ']) + base + pick([' Por favor, rápido!', ' Venham logo!', '']);
       case 'nervous': return pick(['Ai, ai... ', 'Eu... eu não sei o que fazer. ', 'Calma... ']) + base;
       case 'angry': return pick(['Até que enfim atenderam! ', 'Escuta aqui! ', 'Já era hora! ']) + base + pick([' Façam alguma coisa!', '']);
-      case 'confused': return pick(['Hã... não sei direito, mas ', 'Desculpa, eu... ', 'Eu acho que... ']) + base;
+      case 'confused': { if (base.charAt(0) === '(') return base; const pf = pick(['Hã... não sei direito, mas ', 'Desculpa, eu... ', 'Eu acho que... ']); return pf + (/mas $/.test(pf) ? base.charAt(0).toLowerCase() + base.slice(1) : base); }
       case 'sad': return pick(['(chorando) ', '(soluçando) ']) + base;
       default: return base;
     }
@@ -1725,16 +1763,52 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   const ESSENTIAL = { police: ['address', 'people', 'weapons', 'safe'], fire: ['address', 'fire_size', 'trapped', 'injuries'], medical: ['address', 'conscious', 'breathing', 'injuries'] };
   const VAGUE = ['Não sei! Está tudo muito confuso!', 'Eu... não consigo pensar direito, desculpa!', 'Tudo está acontecendo rápido demais!'];
 
+
+  /* ---------- respostas coerentes com o tipo de ocorrência ---------- */
+  const NOFIRE = { vazamento_gas: 'Não tem fogo, mas o cheiro de gás está fortíssimo!', resgate: 'Fogo? Não tem, é uma pessoa presa!', acidente_estrutural: 'Não há fogo, foi desabamento, tem poeira por todo lado!', resgate_animal: 'Fogo? Não, é só um bichinho preso!', resgate_trilha: 'Não tem fogo nenhum, só estamos presos aqui!', deslizamento: 'Sem fogo, é só terra e lama por tudo!', animal_selvagem: 'Não é fogo, é um bicho!', crianca_casarao: 'Não tem fogo, a porta trancou sozinha!', luzes_curto: 'Só faíscas e um pouco de fumaça por enquanto.' };
+  const FBIG = {
+    incendio_veiculo: ['Só saindo fumaça do capô por enquanto.', 'O motor já está em chamas!', 'O veículo todo está em chamas, vai explodir!'],
+    incendio_mato: ['Um foco pequeno no mato, ainda dá pra controlar.', 'O fogo já tomou uma faixa grande de mato!', 'A vegetação toda está em chamas, o vento está espalhando!'],
+    incendio_floresta: ['Um foco pequeno na mata, mas o vento está forte.', 'Já queimou uma boa parte da encosta!', 'A mata toda está em chamas, não dá pra chegar perto!'],
+    incendio_celeiro: ['Só um canto do feno pegando fogo.', 'Metade do celeiro já está em chamas!', 'O celeiro inteiro está em chamas!'],
+    incendio_arvore: ['Só a árvore pegando fogo por enquanto.', 'A sala já está pegando fogo!', 'A casa toda está em chamas!'],
+    barricada_chamas: ['Só uns pneus queimando.', 'A barricada toda está em chamas!', 'As chamas estão altíssimas, tem fogo por toda a rua!']
+  };
+  const NOINJ = { pessoa_suspeita: 'Ninguém ferido, ele só está rondando.', furto_quiosque: 'Ninguém ferido, só levaram as coisas.', furto_presentes: 'Ninguém ferido, só levaram os presentes.', barulho_casarao: 'Que eu saiba não, mas ouço gritos lá dentro.', roubo_gado: 'Ninguém ferido, só o prejuízo.', bloqueio_rua: 'Ninguém ferido, só o bloqueio.', vazamento_gas: 'Ferido não, mas tem gente tonta com o cheiro.', resgate_animal: 'Só o bichinho, ninguém se machucou.', luzes_curto: 'Ninguém ferido, só as faíscas.', parada_cardiaca: 'Só uma pessoa, sem ferimento, ela só não respira.', emergencia_domestica: 'Só uma pessoa, não é ferimento, é emergência de saúde.', queda_idoso: 'Só uma pessoa, bateu forte na queda.', afogamento: 'Só uma pessoa, mas está muito mal.', queda_luzes: 'Só ele, bateu forte na queda.', mal_subito: 'Ferido não, mas está passando muito mal.', desmaio: 'Não vi sangue, só caiu desmaiado.', parto: 'Ninguém ferido, é o parto mesmo!', intoxicacao_ceia: 'Ninguém se machucou, só estão passando muito mal.', overdose: 'Ferimento não, ele só não acorda.', insolacao: 'Não se machucou, só passou mal com o calor.', papai_noel: 'Não se machucou, só desmaiou de calor.', possessao: 'Ela não se machucou, mas está se debatendo!', nevoa_misteriosa: 'Ninguém ferido, mas todo mundo caindo!' };
+  const MEDOV = {
+    parto: { conscious: 'Sim, está consciente, com muita dor nas contrações!', breathing: 'Está respirando, mas bem ofegante com as contrações!' },
+    possessao: { conscious: 'Está acordada, mas não parece ela mesma!', breathing: 'Respira muito rápido, com uma voz estranha.' },
+    insolacao: { conscious: 'Está confuso, mal responde.', breathing: 'Está respirando, mas bem ofegante.' }
+  };
+  const CROWD = (f) => 'É muita gente, não dá pra contar, uns ' + (f.suspects * 8 + 6) + ' pelo menos.';
+  const SUSP = {
+    barulho_casarao: () => 'Não vi ninguém, só ouço as vozes lá dentro.', vultos_cemiterio: (f) => 'Uns vultos brancos, contei ' + (f.suspects + 1) + '.', poltergeist: () => 'Não tem ninguém, é a própria casa!',
+    ritual_floresta: (f) => 'Uns ' + (f.suspects + 5) + ' encapuzados de túnica preta.', ovni_lago: () => 'Não vi gente, só luzes enormes no céu.', criatura: () => 'Não é gente, é um bicho enorme, não dá pra descrever.',
+    roubo_gado: (f) => 'Uns ' + (f.suspects + 1) + ' homens num caminhão branco.', briga_ceia: (f) => 'Parentes, uns ' + (f.suspects + 2) + ', todos bêbados.', furto_presentes: () => 'Um cara de moletom correndo com sacolas.', furto_quiosque: () => 'Um rapaz de bermuda e boné vermelho.',
+    vandalismo: (f) => 'Uns ' + (f.suspects + 2) + ' jovens com latas de tinta.', ameaca_bomba: () => 'Não vi ninguém, foi uma ligação anônima.', briga_rua: CROWD, briga_praia: CROWD, caos_compras: CROWD, tumulto: CROWD, bloqueio_rua: CROWD, barricada: CROWD, saque_loja: CROWD,
+    violencia_domestica: () => 'É o meu marido, está sozinho aqui em casa.'
+  };
+  const OCC_W = 'Arma? Não, isso não é coisa de arma, é sobrenatural!';
+  const WEAP = { ritual_floresta: 'Vi facas e velas na mão deles!', barulho_casarao: 'Não vi nenhuma arma, só ouço vozes.', vultos_cemiterio: OCC_W, poltergeist: OCC_W, ovni_lago: 'Não, ninguém armado, só aquela luz enorme.', criatura: 'Não vi arma nenhuma, mas essa coisa não parece precisar!', roubo_gado: 'Vi uma espingarda no caminhão.', furto_presentes: 'Não vi arma, só o cara correndo.', furto_quiosque: 'Não vi arma, só levou o caixa e correu.', briga_praia: 'Só cadeiras e garrafas voando.', briga_rua: 'Só garrafas e pedaços de pau.', briga_ceia: 'Só facas de mesa e louça quebrando.', caos_compras: 'Armas não, mas está todo mundo se empurrando.', bloqueio_rua: 'Não vi arma, só a multidão.', barricada: 'Não vi arma, só gente com pedaços de pau.', vandalismo: 'Só latas de tinta e pedras.', ameaca_bomba: 'Não vi ninguém armado, o perigo é a bomba!' };
+  function OV(key, inc, f) {
+    const t = inc.type, sev = f.fireSize === 'pequeno' ? 0 : f.fireSize === 'médio' ? 1 : 2;
+    if (key === 'fire_size') { if (NOFIRE[t]) return NOFIRE[t]; if (FBIG[t]) return FBIG[t][sev]; }
+    if (key === 'injuries' && NOINJ[t]) return NOINJ[t];
+    if ((key === 'suspects' || (key === 'people' && inc.dept === 'police')) && SUSP[t]) return SUSP[t](f);
+    if (key === 'weapons' && WEAP[t]) return WEAP[t];
+    if ((key === 'conscious' || key === 'breathing') && MEDOV[t]) return MEDOV[t][key];
+    return null;
+  }
   function answer(key, c, inc) {
     const f = inc.facts, mood = c.caller.mood; let txt = '', reveal = true;
     const vagueChance = (mood === 'panic' || mood === 'confused') ? 0.35 : mood === 'sad' ? 0.2 : 0;
     if (key !== 'address' && (c.vague[key] || 0) === 0 && Math.random() < vagueChance) { c.vague[key] = 1; return { text: pick(VAGUE), reveal: false }; }
-    switch (key) {
+    txt = OV(key, inc, f); if (txt == null) switch (key) {
       case 'safe': txt = inc.dept === 'police' ? (f.safe ? pick(['Sim, estou trancado num cômodo.', 'Por enquanto sim, mas estou escondido.']) : pick(['Não! Eles estão muito perto de mim!', 'Não estou seguro, por favor venham!'])) : (f.hazard ? pick(['Estou na rua, mas tem fumaça chegando.', 'Saí, mas ainda é perigoso aqui.']) : pick(['Sim, já saí do local.', 'Estou seguro, na calçada.'])); break;
-      case 'people': txt = inc.dept === 'police' ? pick(['Uns ' + f.suspects + ', acho.', 'Eu vi ' + plural(f.suspects, 'pessoa', 'pessoas') + ', mas pode ter mais.']) : pick([plural(f.people, 'pessoa', 'pessoas') + ' aqui.', 'Acho que ' + f.people + '.']); break;
+      case 'people': txt = inc.dept === 'police' ? (f.suspects === 1 ? pick(['Só uma pessoa, acho.', 'Vi só um, mas pode ter mais.']) : pick(['Uns ' + f.suspects + ', acho.', 'Eu vi ' + plural(f.suspects, 'pessoa', 'pessoas') + ', mas pode ter mais.'])) : pick([plural(f.people, 'pessoa', 'pessoas') + ' aqui.', 'Acho que ' + f.people + '.']); break;
       case 'weapons': txt = f.weapons ? pick(['Sim! Vi uma arma!', 'Um deles está armado, vi uma pistola!']) : pick(['Não vi nenhuma arma.', 'Acho que não estão armados.']); break;
       case 'injuries': txt = f.injuries ? pick(['Sim, ' + plural(f.injuries, 'ferido', 'feridos') + '!', 'Tem ' + plural(f.injuries, 'pessoa ferida', 'pessoas feridas') + ', sangrando.']) : pick(['Ninguém ferido por enquanto.', 'Não, ninguém se machucou.']); break;
-      case 'suspects': txt = pick(['Homens de capuz escuro, ' + f.suspects + ' deles.', f.suspects + ' sujeitos, um deles de boné vermelho.']); break;
+      case 'suspects': txt = f.suspects === 1 ? pick(['Um homem de capuz escuro.', 'Um sujeito de boné vermelho.']) : pick(['Homens de capuz escuro, ' + f.suspects + ' deles.', f.suspects + ' sujeitos, um deles de boné vermelho.']); break;
       case 'fire_size': txt = f.fireSize === 'pequeno' ? pick(['Ainda é pequeno, começou agora.', 'Só um foco pequeno por enquanto.']) : f.fireSize === 'médio' ? pick(['Já pegou um cômodo inteiro!', 'O fogo está espalhando rápido!']) : pick(['Está ENORME, as chamas estão altíssimas!', 'O prédio todo está em chamas!']); break;
       case 'trapped': txt = f.trapped ? pick(['Tem sim! Tem ' + plural(Math.max(1, f.people), 'pessoa presa', 'pessoas presas') + '!', 'Sim, tem gente lá dentro!']) : pick(['Não, todo mundo saiu.', 'Acho que não tem ninguém dentro.']); break;
       case 'hazard': txt = f.hazard ? pick(['Tem botijão de gás perto!', 'Sim, tem produtos químicos aqui do lado!']) : pick(['Não que eu veja.', 'Acho que não.']); break;
@@ -1755,16 +1829,25 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   const NOISE = {
     trote: { open: ['(risos ao fundo) Alô? Quero pedir uma pizza de calabresa!', 'Tem um ET no meu quintal, venham rápido! Hahaha!', '(voz de criança) Tem um monstro embaixo da minha cama!'], lines: ['Hahaha... é um teste!', 'Rua da Imaginação, número zero!', 'Nenhum! Só queria zoar!'], moods: ['calm', 'confused'] },
     engano: { open: ['Ah... desculpe, liguei errado. Queria falar com a minha tia.', 'Alô? É da loja de móveis?'], lines: ['Nenhuma, foi engano mesmo!', 'Estou em casa, tudo bem.', 'Não preciso de nada, desculpe!'], moods: ['calm', 'confused'] },
-    informacao: { open: ['Boa tarde, queria saber o horário do posto de saúde.', 'A rua do mercado está sem luz há horas, vocês sabem quando volta?', 'Perdi meu documento, para onde devo ir?'], lines: ['Não é emergência, só uma dúvida.', 'Não precisa de endereço, só queria informação.', 'Nenhum, desculpe incomodar.'], moods: ['calm', 'nervous', 'angry'] },
+    informacao: { open: ['{saud}, queria saber o horário do posto de saúde.', 'A rua do mercado está sem luz há horas, vocês sabem quando volta?', 'Perdi meu documento, para onde devo ir?'], lines: ['Não é emergência, só uma dúvida.', 'Não precisa de endereço, só queria informação.', 'Nenhum, desculpe incomodar.'], moods: ['calm', 'nervous', 'angry'] },
     barulho_vizinho: { open: ['O vizinho está com o som altíssimo há horas, não dá para dormir!'], lines: ['É só barulho, ninguém ferido.', 'Estou na minha casa, não é urgente.', 'Só queria que pedissem para baixar o som.'], moods: ['angry', 'nervous'] },
     muda: { open: ['(silêncio)... (respiração)'], lines: ['(silêncio)... desculpe, apertei sem querer.', '...', '(clique) A ligação caiu.'], moods: ['calm'] }
   };
 
+
+  const NZA = {
+    trote: { address: 'Rua da Imaginação, número zero! Hahaha!', safe: 'Tô ótimo, hahaha!', people: 'Só eu e meus amigos, hahaha!', weapons: 'Só uma pistola de água!', injuries: 'Ninguém! Só tô zoando!', _: 'Hahaha... é um teste!' },
+    engano: { address: 'Estou em casa, desculpe, foi engano.', safe: 'Estou bem, só liguei errado.', people: 'Só eu aqui, desculpe.', weapons: 'Armas? Não, só liguei errado!', injuries: 'Não, ninguém ferido, foi engano.', _: 'Não preciso de nada, desculpe!' },
+    informacao: { address: 'Não precisa de endereço, só queria uma informação.', safe: 'Sim, está tudo bem, é só uma dúvida.', people: 'Só eu, é só uma dúvida.', weapons: 'Armas? Não, nada disso, só uma dúvida.', injuries: 'Ninguém ferido, é só uma dúvida.', _: 'Não é emergência, só uma dúvida.' },
+    barulho_vizinho: { address: 'Moro aqui perto, o som vem do vizinho ao lado.', safe: 'Estou seguro, só não consigo dormir!', people: 'Só o vizinho e os amigos dele, numa festa.', weapons: 'Armas? Não, só música alta!', injuries: 'Ninguém ferido, é só barulho.', _: 'Só queria que pedissem para baixar o som.' },
+    muda: { address: '(clique) A ligação caiu.', _: '(silêncio)... (respiração)' }
+  };
   /* ---------- estado e API ---------- */
   const C = G.calls = {};
   const S = () => G.state;
   const find = (id) => S().calls.find(c => c.id === id);
   let current = null, win = null, ringT = 0, minimized = false;
+  C._t = { answer, create, opener, NZA };
   C.capacity = () => 2 + G.upg('linhas');
   C.pending = () => S().calls.filter(c => c.status === 'ringing');
   C.active = () => S().calls.filter(c => c.status === 'active');
@@ -1777,8 +1860,8 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   function create(inc, noiseType, repeat) {
     const s = S(); s.flags.callNo = (s.flags.callNo || 0) + 1;
     let mood, base, scen;
-    if (inc) { const sev = inc.severity; const w = { panic: 1 + sev * 0.8, nervous: 2, calm: 1.6, angry: 1, confused: 1, sad: 0.7 }; if (inc.type === 'violencia_domestica') { w.nervous += 6; } if ((G.incidentTypes[inc.type] || {}).occult) { w.panic += 4; w.confused += 2.5; } mood = G.weighted(Object.keys(w), k => w[k]); base = pick(G.incidentTypes[inc.type].open); scen = inc.type; }
-    else { const nz = NOISE[noiseType]; mood = pick(nz.moods); base = pick(nz.open); scen = noiseType; }
+    if (inc) { const sev = inc.severity; const w = { panic: 1 + sev * 0.8, nervous: 2, calm: 1.6, angry: 1, confused: 1, sad: 0.7 }; if (inc.type === 'violencia_domestica') { w.nervous += 6; w.angry = 0; w.calm = 0; w.panic = 0.3; } if ((G.incidentTypes[inc.type] || {}).occult) { w.panic += 4; w.confused += 2.5; } mood = G.weighted(Object.keys(w), k => w[k]); base = pick(G.incidentTypes[inc.type].open); scen = inc.type; }
+    else { const nz = NOISE[noiseType]; mood = pick(nz.moods); const hh = s.minute < 720 ? 'Bom dia' : s.minute < 1080 ? 'Boa tarde' : 'Boa noite'; base = pick(nz.open).replace('{saud}', hh); scen = noiseType; }
     const c = { id: G.id(), incidentId: inc ? inc.id : null, kind: inc ? 'incident' : 'noise', noiseType: noiseType || null, scenarioId: scen, caller: makeCaller(inc, mood), number: s.flags.callNo, status: 'ringing', ringLeft: (40 + 6 * G.upg('triagem')) * (s.day === 1 ? 2 : 1), ringMax: (40 + 6 * G.upg('triagem')) * (s.day === 1 ? 2 : 1), holdLeft: 30, transcript: [], asked: [], discovered: [], vague: {}, addrGiven: false, addrStage: 0, addrText: '', patience: mood === 'angry' ? 55 : mood === 'panic' ? 70 : 100, startedAt: G.now(), repeat: !!repeat, opener: inc ? opener(base, mood) : (noiseType === 'muda' ? base : opener(base, mood)), line: ((s.calls.length) % C.capacity()) + 1 };
     s.calls.push(c); if (inc) inc.callIds.push(c.id);
     G.stat('calls'); G.sfx('ring'); G.notify('Chamada #' + c.number + ' recebida' + (repeat ? ' (nova tentativa)' : '') + '!', { type: 'call', ref: { kind: 'call', id: c.id } });
@@ -1805,7 +1888,7 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
     c.patience -= key === 'name' ? 9 : again ? 7 : 3; G.sfx('click');
     let res;
     if (c.kind === 'noise') {
-      const nz = NOISE[c.noiseType], idx = key === 'address' ? 0 : 2; res = { text: key === 'name' ? 'Meu nome? ' + c.caller.name + '.' : key === 'calm' ? 'Estou calmo, obrigado...' : nz.lines[idx], reveal: false };
+      const za = NZA[c.noiseType] || {}; res = { text: key === 'name' ? 'Meu nome? ' + c.caller.name + '.' : key === 'calm' ? 'Estou calmo, obrigado...' : (za[key] || za._ || '...'), reveal: false };
     } else if (key === 'name') res = { text: 'Meu nome é ' + c.caller.name + '. Mas, por favor, mande ajuda!', reveal: false };
     else if (key === 'calm') { const m = c.caller.mood; c.caller.mood = m === 'panic' ? 'nervous' : m === 'nervous' || m === 'angry' || m === 'sad' ? 'calm' : m; c.patience += 6; res = { text: pick(['Ok... ok... estou tentando. Obrigado.', 'Tá bem... respirando fundo.', 'Certo, certo... vou me acalmar.']), reveal: false }; }
     else if (key === 'address') { res = addressAnswer(c, inc); }
@@ -1829,7 +1912,7 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
     c.transcript.push({ who: 'sys', text: '📡 Rastreando o sinal da chamada...' }); renderLog(c); drawTrace(c);
   }
   function finishTrace(c) {
-    const inc = c.incidentId && G.incById(c.incidentId); c.tracing = null; c.traced = true; if (!inc) { renderLog(c); return; }
+    const inc = c.incidentId && G.incById(c.incidentId); c.tracing = null; c.traced = true; G.emit('call:traced', { call: c }); if (!inc) { renderLog(c); return; }
     c.addrGiven = true; c.addrText = inc.address; c.transcript.push({ who: 'sys', text: '📡 Chamada rastreada: ' + inc.address + ' — ' + inc.district }); G.sfx('ok');
     const inp = $('#cw-addr'); if (inp && current === c.id) inp.value = inc.address; renderLog(c);
   }
@@ -2433,7 +2516,9 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   function car(c, x, y, on, col, amb) { c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(x, y + 12, 44, 6, 0, 0, 7); c.fill(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 40, y - 18, 80, 28, 5); c.fill(); c.fillStyle = '#1b2a44'; c.beginPath(); c.roundRect(x - 20, y - 30, 40, 16, 4); c.fill(); c.fillStyle = amb ? '#d33' : '#1d4fa8'; c.fillRect(x - 40, y - 4, 80, 5); c.fillStyle = on ? '#ff3040' : '#3070ff'; c.beginPath(); c.arc(x - 8, y - 34, 5, 0, 7); c.fill(); c.fillStyle = on ? '#3070ff' : '#ff3040'; c.beginPath(); c.arc(x + 8, y - 34, 5, 0, 7); c.fill(); c.fillStyle = '#222'; c.beginPath(); c.arc(x - 24, y + 10, 7, 0, 7); c.arc(x + 24, y + 10, 7, 0, 7); c.fill(); const gl = c.createRadialGradient(x - 8, y - 34, 0, x - 8, y - 34, 30); gl.addColorStop(0, on ? 'rgba(255,40,60,.5)' : 'rgba(40,110,255,.5)'); gl.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gl; c.fillRect(x - 40, y - 64, 80, 60); }
 
   /* ---------- reprodução ---------- */
+  N.anchorSVG = anchorSVG; N.ANCH = ANCH;
   N.play = function (day, done, replay) {
+    G.emit('news:viewed', { day });
     const s = G.state; if (!replay && s.settings && s.settings.news === false) { done(); return; }
     let script, stats; if (replay) { script = replay.script; stats = replay.stats; } else {
       try { script = N.script(day); } catch (e) { console.error('news', e); done(); return; }
@@ -2498,7 +2583,7 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
       el('p', null, 'Atenda chamadas, descubra o que está acontecendo, envie polícia, bombeiros e ambulâncias, e mantenha a cidade viva por 30 dias.'),
       btn('▶ NOVO JOGO', () => { hideTitle(); G.newGame(); }, 'btn-ok big'),
       saves.length ? btn('⏵ CONTINUAR (' + (saves.sort((a, b) => b.t - a.t)[0].slot === 'auto' ? 'autosave' : 'slot ' + saves[0].slot) + ')', () => { const s = saves.sort((a, b) => b.t - a.t)[0]; if (G.load(s.slot)) hideTitle(); }, 'btn-pri big') : null,
-      saves.length ? btn('CARREGAR JOGO', () => loadMenu(true), 'big') : null, btn('COMO JOGAR', howTo, 'big'), btn('CONFIGURAÇÕES', settings, 'big')));
+      saves.length ? btn('CARREGAR JOGO', () => loadMenu(true), 'big') : null, btn('🏆 CONQUISTAS', () => G.ach.open(), 'big'), btn('COMO JOGAR', howTo, 'big'), btn('CONFIGURAÇÕES', settings, 'big')));
     $('#app').append(title);
   }
   function hideTitle() { if (title) { title.remove(); title = null; } }
@@ -2515,8 +2600,8 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   }
   function settings() {
     const s = G.state ? G.state.settings : (G.defaults = G.defaults || { sound: true, tips: true });
-    const row = (k, t) => el('label', { class: 'chk big' }, el('input', { type: 'checkbox', checked: s[k] !== false ? '' : null, onchange: e => { s[k] = e.target.checked; } }), ' ' + t);
-    UI.modal({ title: 'CONFIGURAÇÕES', pause: false, id: 'set', body: (b) => b.append(row('sound', 'Som e efeitos'), row('tips', 'Dicas do tutorial (Dia 1)'), row('routes', 'Mostrar rotas das viaturas no mapa'), row('news', '📺 Jornal da Noite no fim do dia')) });
+    const row = (k, t) => el('label', { class: 'chk big' }, el('input', { type: 'checkbox', checked: s[k] !== false ? '' : null, onchange: e => { s[k] = e.target.checked; if (k === 'bgm' && G.music) G.music.refresh(); } }), ' ' + t);
+    UI.modal({ title: 'CONFIGURAÇÕES', pause: false, id: 'set', body: (b) => b.append(row('sound', 'Som e efeitos'), row('bgm', '🎵 Música de fundo'), row('tips', 'Tutorial e dicas'), row('routes', 'Mostrar rotas das viaturas no mapa'), row('news', '📺 Jornal da Noite no fim do dia')) });
   }
   function loadMenu(fromTitle) {
     const saves = G.listSaves(); const m = UI.modal({ title: 'CARREGAR JOGO', pause: !!G.state && !fromTitle, id: 'load', body: (b) => {
@@ -2539,7 +2624,7 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   }
   UI.pauseMenu = function () {
     if (!G.state || G.state.gameOver) { showTitle(); return; }
-    const m = UI.modal({ title: 'MENU', id: 'pause', body: (b) => { b.append(el('div', { class: 'menu' }, btn('▶ CONTINUAR', () => m.close(), 'btn-ok big'), btn('⏭ PULAR DIA (próximo dia)', () => { m.close(); G.jumpToDay(G.state.day + 1); G.notify('Dia ' + G.state.day + ' iniciado.', { type: 'good' }); }, 'big'), btn('📺 ENCERRAR DIA E VER JORNAL', () => { m.close(); G.endDayNow(); }, 'big'), btn('📺 REVER ÚLTIMO JORNAL', () => { const ln = G.state.flags.lastNews; if (!ln) { G.notify('Ainda não há jornal para rever. Termine um dia primeiro.', { type: 'info', sticky: true }); return; } m.close(); G.news.play(ln.day, () => {}, ln); }, 'big'), btn('📅 ESCOLHER DIA', () => { m.close(); dayPicker(); }, 'big'), btn('💾 SALVAR', saveMenu, 'big'), btn('📂 CARREGAR', () => loadMenu(false), 'big'), btn('⚙ CONFIGURAÇÕES', settings, 'big'), btn('❓ COMO JOGAR', howTo, 'big'), btn('⌂ MENU PRINCIPAL', () => { G.save('auto'); m.close(); showTitle(); }, 'btn-bad big'))); } });
+    const m = UI.modal({ title: 'MENU', id: 'pause', body: (b) => { b.append(el('div', { class: 'menu' }, btn('▶ CONTINUAR', () => m.close(), 'btn-ok big'), btn('⏭ PULAR DIA (próximo dia)', () => { m.close(); G.jumpToDay(G.state.day + 1); G.notify('Dia ' + G.state.day + ' iniciado.', { type: 'good' }); }, 'big'), btn('📺 ENCERRAR DIA E VER JORNAL', () => { m.close(); G.endDayNow(); }, 'big'), btn('📺 REVER ÚLTIMO JORNAL', () => { const ln = G.state.flags.lastNews; if (!ln) { G.notify('Ainda não há jornal para rever. Termine um dia primeiro.', { type: 'info', sticky: true }); return; } m.close(); G.news.play(ln.day, () => {}, ln); }, 'big'), btn('📅 ESCOLHER DIA', () => { m.close(); dayPicker(); }, 'big'), btn('💾 SALVAR', saveMenu, 'big'), btn('📂 CARREGAR', () => loadMenu(false), 'big'), btn('⚙ CONFIGURAÇÕES', settings, 'big'), btn('🏆 CONQUISTAS', () => G.ach.open(), 'big'), btn('🎓 TUTORIAL', () => { m.close(); G.tut.start(true); }, 'big'), btn('❓ COMO JOGAR', howTo, 'big'), btn('⌂ MENU PRINCIPAL', () => { G.save('auto'); m.close(); showTitle(); }, 'btn-bad big'))); } });
   };
 
   /* ---------- resumo do dia ---------- */
@@ -2567,4 +2652,379 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   });
   G.on('boot', showTitle);
 })();
-</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(function(){});</script></body></html>
+
+/* Música de fundo procedural (WebAudio) — sem arquivos de áudio */
+(function () {
+  'use strict';
+  const M = G.music = {};
+  const BPM = 88, STEP = 60 / BPM / 4;
+  const N = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  // progressão (por compasso): raiz do baixo + acorde
+  const PROG = [[45, [57, 60, 64]], [41, [57, 60, 65]], [48, [55, 60, 64]], [43, [55, 59, 62]], [45, [57, 60, 64]], [41, [57, 60, 65]], [38, [53, 57, 62]], [40, [56, 59, 64]]];
+  const PENT = [69, 72, 74, 76, 79, 81];
+  let ac = null, master = null, wet = null, noiseBuf = null, timer = 0, step = 0, nextT = 0, level = 1, intensity = 0, playing = false, target = 1, pollT = 0;
+  const on = () => { const st = G.state ? G.state.settings : (G.defaults || {}); return st.bgm !== false; };
+
+  function init() {
+    if (ac) return true;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    ac = new AC(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+    const dl = ac.createDelay(1); dl.delayTime.value = STEP * 3; const fb = ac.createGain(); fb.gain.value = .34; const wg = ac.createGain(); wg.gain.value = .5;
+    wet = ac.createGain(); wet.gain.value = 1; wet.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wg); wg.connect(master);
+    const len = ac.sampleRate * 0.5; noiseBuf = ac.createBuffer(1, len, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return true;
+  }
+  function osc(type, f, t, dur, vol, o) {
+    o = o || {}; const os = ac.createOscillator(), g = ac.createGain(); os.type = type; os.frequency.setValueAtTime(f, t); if (o.det) os.detune.value = o.det;
+    let out = g; if (o.lp) { const fl = ac.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = o.lp; g.connect(fl); out = fl; }
+    const a = o.a || .008, r = o.r || dur;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + r);
+    os.connect(g); out.connect(master); if (o.send) out.connect(wet); os.start(t); os.stop(t + dur + r + .05);
+  }
+  function noise(t, dur, vol, hp, o) {
+    const s = ac.createBufferSource(); s.buffer = noiseBuf; const f = ac.createBiquadFilter(); f.type = (o && o.type) || 'highpass'; f.frequency.value = hp; const g = ac.createGain();
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + .02);
+  }
+  function kick(t, v) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + .14); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + .22); o.connect(g); g.connect(master); o.start(t); o.stop(t + .25); }
+
+  function play(st, t) {
+    const bar = Math.floor(st / 16) % PROG.length, s16 = st % 16, ch = PROG[bar];
+    if (s16 === 0) { // pad
+      ch[1].forEach((m, i) => { osc('triangle', N(m), t, STEP * 14, .028, { a: .7, r: 1.2, lp: 1100, det: i * 4 - 4 }); osc('sine', N(m - 12), t, STEP * 14, .02, { a: .9, r: 1.2 }); });
+    }
+    // baixo
+    if (s16 === 0 || s16 === 6 || (s16 === 10 && intensity > 0) || (s16 === 14 && intensity > 1)) osc('triangle', N(ch[0]), t, STEP * (s16 === 0 ? 5 : 3), .11, { a: .01, r: .12, lp: 420 });
+    // sinos esparsos (calmo)
+    if (intensity === 0 && s16 % 4 === 2 && Math.random() < .28) osc('sine', N(PENT[(Math.random() * PENT.length) | 0]), t, .25, .035, { a: .01, r: 1.1, send: 1 });
+    // arpejo
+    if (intensity >= 1 && s16 % 2 === 0) { const arp = [0, 1, 2, 1, 2, 1, 0, 1][(s16 / 2) | 0]; osc('triangle', N(ch[1][arp] + 12), t, STEP * 1.2, .05, { a: .004, r: .18, lp: 2400, send: 1 }); }
+    if (intensity >= 2 && s16 % 2 === 1) osc('square', N(ch[1][(s16 >> 1) % 3] + 24), t, STEP * .6, .016, { a: .003, r: .06, lp: 3000, send: 1 });
+    // percussão
+    if (intensity >= 1) {
+      if (s16 === 0 || s16 === 8) kick(t, .26); if (intensity >= 2 && (s16 === 6 || s16 === 14)) kick(t, .16);
+      if (s16 % 4 === 2) noise(t, .05, .05, 7000);
+      if (intensity >= 2 && s16 % 2 === 1) noise(t, .03, .028, 8000);
+      if (intensity >= 2 && (s16 === 4 || s16 === 12)) noise(t, .13, .08, 1800, { type: 'bandpass' });
+    }
+    if (intensity >= 2 && s16 === 0 && bar % 2 === 0) osc('sawtooth', N(ch[0] + 24), t, STEP * 15, .012, { a: 1.5, r: 1, lp: 700, det: 7 });
+  }
+  function sched() {
+    if (!ac || !playing) return;
+    while (nextT < ac.currentTime + .3) { try { play(step, Math.max(nextT, ac.currentTime)); } catch (e) { } step++; nextT += STEP; }
+  }
+  function poll() {
+    const s = G.state; let it = 0, tg = 1;
+    if (s) {
+      const inc = (s.incidents || []).filter(i => i.status && i.status !== 'resolved' && i.status !== 'failed' && i.status !== 'expired').length;
+      const ev = (s.events || []).some(e => e.status === 'active' && e.type !== 'natal');
+      it = inc >= 5 || ev && inc >= 2 ? 2 : (inc >= 2 || ev || (s.calls || []).some(c => c.status === 'ringing')) ? 1 : 0;
+      if (G.pauseReasons.has('call')) tg = .45;
+      if (G.mapPaused) tg = .12; if (G.voiceOn) tg = Math.min(tg, .28);
+    } else it = 0;
+    if (!s) tg = .8; intensity = it; target = tg;
+    if (master) master.gain.setTargetAtTime(on() && playing ? .5 * target : 0, ac.currentTime, .6);
+  }
+  M.start = function () {
+    if (!on() || playing) return; if (!init()) return; if (ac.state === 'suspended') ac.resume();
+    playing = true; nextT = ac.currentTime + .1; timer = setInterval(sched, 60); pollT = setInterval(poll, 400); poll();
+  };
+  M.stop = function () { playing = false; clearInterval(timer); clearInterval(pollT); if (master) master.gain.setTargetAtTime(0, ac.currentTime, .2); };
+  M.refresh = function () { if (on()) M.start(); else M.stop(); };
+  // navegadores só liberam áudio após um toque
+  const unlock = () => { if (on()) M.start(); if (ac && ac.state === 'suspended') ac.resume(); };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(e => window.addEventListener(e, unlock, { passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (playing) ac.resume(); });
+  G.on('game:new', M.refresh); G.on('game:loaded', M.refresh);
+})();
+
+/* Tutorial guiado + dicas contextuais (uma vez cada) */
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s), el = G.el || ((t, a, ...k) => { const e = document.createElement(t); for (const x in (a || {})) { if (x === 'class') e.className = a[x]; else if (x === 'html') e.innerHTML = a[x]; else if (x.startsWith('on')) e[x] = a[x]; else e.setAttribute(x, a[x]); } k.flat().forEach(c => c != null && e.append(c.nodeType ? c : document.createTextNode(c))); return e; });
+  const T = G.tut = {};
+  const STEPS = [
+    { t: 'Bem-vindo à Central 911!', d: 'Você comanda a central de emergências de <b>Port Haven</b>. Seu trabalho: atender as chamadas, descobrir o que aconteceu e enviar polícia, bombeiros ou ambulância. Vou mostrar tudo em 1 minuto.' },
+    { sel: '#map-wrap', t: 'O mapa da cidade', d: 'Aqui você vê as ocorrências (pinos) e suas viaturas andando. <b>Arraste</b> para mover e use a <b>roda ou pinça</b> para dar zoom. Toque num pino para ver detalhes.' },
+    { sel: '#topbar', t: 'Painel do topo', d: 'Hora do jogo, <b>CAIXA</b>, <b>REPUTAÇÃO</b> e <b>SATISFAÇÃO</b>. Resolver bem ganha dinheiro e confiança. Errar ou deixar o telefone tocar faz tudo cair. Reputação zerada = você é demitido.' },
+    { sel: '#t-speed', t: 'Tempo', d: 'Pause ou acelere o jogo aqui (ou tecla <b>Espaço</b>). Durante uma ligação o tempo <b>para sozinho</b>, então você nunca perde nada enquanto fala.' },
+    { sel: '#tabs', t: 'Abas de trabalho', d: '<b>Chamadas</b>: ligações entrando. <b>Ocorrências</b>: emergências ativas. <b>Unidades</b>: suas viaturas. Também há eventos e o diário.' },
+    { sel: '#b-manage', t: 'Gestão', d: 'Contrate pessoal, monte equipes, treine e melhore a central. A partir do dia 3 abre também a <b>🛒 LOJA</b>, com viaturas e equipamentos.' },
+    { t: 'Como atender (resumo)', d: '<b>1.</b> Toque ATENDER quando o telefone tocar.<br><b>2.</b> Pergunte e descubra o <b>endereço</b> e o que está acontecendo.<br><b>3.</b> Escolha a categoria e toque REGISTRAR E DESPACHAR.<br><b>4.</b> Envie a unidade certa e acompanhe no mapa.<br><br>Não sabe onde a pessoa está? Use <b>📡 RASTREAR CHAMADA</b>.' },
+    { t: 'Pronto! Primeira ligação a caminho', d: 'No dia 1 é tudo devagar, com dicas na tela. Se travar, toque em <b>☰ → 🎓 TUTORIAL</b> para rever. Boa sorte, operador!' }
+  ];
+  /* voz: texto digitado + "bibi bibi" + boca animada */
+  let vac = null, vtimer = 0, vfin = null;
+  function blip(ch, who) {
+    try {
+      if (G.state && G.state.settings.sound === false) return; if (!/[a-zA-ZÀ-ú0-9]/.test(ch)) return;
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; vac = vac || new AC(); if (vac.state === 'suspended') vac.resume();
+      const t = vac.currentTime, base = who ? 150 : 300, f = base * (1 + ((ch.toLowerCase().charCodeAt(0) * 7) % 11) * .055) * (/[aeiouáéíóúâêôãõ]/i.test(ch) ? 1.12 : .9);
+      const o = vac.createOscillator(), g = vac.createGain(); o.type = 'square'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.06, t + .05);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.04, t + .006); g.gain.exponentialRampToValueAtTime(.001, t + .055); o.connect(g); g.connect(vac.destination); o.start(t); o.stop(t + .06);
+    } catch (e) { }
+  }
+  // revela o HTML aos poucos; devolve função que termina na hora
+  function speak(box, html, who, avEl, onDone) {
+    clearInterval(vtimer); box.innerHTML = html;
+    const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), nodes = []; let n; while ((n = w.nextNode())) nodes.push({ n, full: n.nodeValue });
+    const total = nodes.reduce((a, x) => a + x.full.length, 0); let shown = 0; nodes.forEach(x => x.n.nodeValue = '');
+    const paint = () => { let left = shown; nodes.forEach(x => { const k = Math.max(0, Math.min(x.full.length, left)); x.n.nodeValue = x.full.slice(0, k); left -= x.full.length; }); };
+    G.voiceOn = true; avEl && avEl.classList.add('talk');
+    const fin = () => { clearInterval(vtimer); shown = total; paint(); avEl && avEl.classList.remove('talk'); G.voiceOn = false; vfin = null; onDone && onDone(); };
+    vfin = fin;
+    vtimer = setInterval(() => { shown += 1; const ch = (() => { let c = shown, r = ' '; for (const x of nodes) { if (c <= x.full.length) { r = x.full[c - 1] || ' '; break; } c -= x.full.length; } return r; })(); if (shown % 2 === 0) blip(ch, who); paint(); if (shown >= total) fin(); }, 26);
+    return fin;
+  }
+  const NW = () => G.news || {};
+  // Chefe Tavares: veterano da central, grisalho, bigode e headset
+  function chiefSVG() {
+    const skin = '#8d5a3b', skinD = '#6f4329', hair = '#c9ccd2', suit = '#2d5b57', suitD = '#1d403d';
+    const eye = x => `<g class="eye" style="transform-origin:${x}px 90px"><ellipse cx="${x}" cy="90" rx="7.5" ry="5.6" fill="#fff"/><circle cx="${x}" cy="90.5" r="4.1" fill="#2a1a10"/><circle cx="${x}" cy="90.5" r="2" fill="#000"/><circle cx="${x + 1.4}" cy="88.8" r="1.2" fill="#fff"/><path d="M${x - 8} 88q8-6.5 16 0" stroke="#1a0f08" stroke-width="2" fill="none"/></g>`;
+    return `<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 220C8 178 44 156 100 154s92 24 92 66z" fill="${suit}"/><path d="M100 154L70 220H8C8 180 44 158 100 154z" fill="${suitD}" opacity=".5"/>
+<path d="M78 152L100 184 122 152z" fill="#e9eef5"/><path d="M78 152L100 184 82 212 60 172z" fill="${suitD}"/><path d="M122 152L100 184 118 212 140 172z" fill="${suitD}"/>
+<rect x="30" y="182" width="26" height="9" rx="2" fill="#e8c25a"/><rect x="30" y="195" width="26" height="9" rx="2" fill="#e8c25a" opacity=".8"/>
+<path d="M146 176l9 4v12q0 8-9 11-9-3-9-11v-12z" fill="#e8c25a" stroke="#a8842a" stroke-width="1.5"/><circle cx="146" cy="190" r="3.5" fill="#2d5b57"/>
+<path d="M86 118h28v36q-14 12-28 0z" fill="${skin}"/><path d="M86 132q14 14 28 0v-14H86z" fill="${skinD}" opacity=".55"/>
+<ellipse cx="62" cy="98" rx="6.5" ry="10" fill="${skin}"/><ellipse cx="138" cy="98" rx="6.5" ry="10" fill="${skin}"/>
+<path d="M63 86c0-32 16-48 37-48s37 16 37 48c0 34-14 54-37 54S63 120 63 86z" fill="${skin}"/>
+<path d="M64 80C60 50 78 38 100 38s40 12 36 42c-4-12-8-18-14-22-12 6-34 8-48 22z" fill="${hair}"/><path d="M63 84c-3-10-1-20 3-26l3 24z" fill="${hair}"/><path d="M137 84c3-10 1-20-3-26l-3 24z" fill="${hair}"/>
+<path d="M76 78q9-5 18-1" stroke="${hair}" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M106 77q9-4 18 1" stroke="${hair}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+<path d="M72 96q-1 9 4 13M128 96q1 9-4 13" stroke="${skinD}" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>
+${eye(82)}${eye(118)}
+<path d="M100 94q-4 13-2 17q4 3 8 0" stroke="${skinD}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path class="m-c" d="M88 124q12 7 24 0" stroke="#4a2417" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+<g class="m-o"><ellipse cx="100" cy="125" rx="9.5" ry="6.5" fill="#3e0f16"/><path d="M92 121q8 3.5 16 0v-1q-8-2.5-16 0z" fill="#fff"/><ellipse cx="100" cy="128" rx="4.6" ry="2.2" fill="#d9566b"/></g>
+<path d="M82 117q9-5 18 0 9-5 18 0-4 8-18 5-14 3-18-5z" fill="${hair}"/>
+<path d="M60 96C56 56 78 34 100 34s44 22 40 62" stroke="#15181f" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="52" y="90" width="12" height="22" rx="6" fill="#15181f"/><rect x="136" y="90" width="12" height="22" rx="6" fill="#15181f"/>
+<path d="M142 112q2 18-22 20" stroke="#15181f" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="118" cy="132" r="4.5" fill="#15181f"/><circle cx="118" cy="132" r="1.8" fill="#e11d2f"/>
+</svg>`;
+  }
+  let root = null, idx = 0, cleanup = null;
+  const tipsOn = () => !(G.state && G.state.settings && G.state.settings.tips === false);
+
+  function close(finish) {
+    clearInterval(vtimer); G.voiceOn = false; vfin = null;
+    if (root) { root.remove(); root = null; } if (cleanup) { cleanup(); cleanup = null; }
+    G.resume('modal-tut'); if (finish && G.state) G.state.flags.tutDone = true;
+  }
+  function show(i) {
+    idx = i; const st = STEPS[i]; if (!st) { close(true); return; }
+    if (!root) {
+      root = el('div', { id: 'tut' }); document.body.append(root);
+      const re = () => place(); window.addEventListener('resize', re); cleanup = () => window.removeEventListener('resize', re);
+    }
+    root.innerHTML = '';
+    const ring = el('div', { class: 'tut-ring' });
+    const av = el('div', { class: 'tut-av', html: chiefSVG() }), tx = el('p', { class: 'tut-say' });
+    const card = el('div', { class: 'tut-card' },
+      el('div', { class: 'tut-step' }, (i + 1) + ' / ' + STEPS.length),
+      el('div', { class: 'tut-row' }, av, el('div', { class: 'tut-col' }, el('h3', null, st.t), tx)),
+      el('div', { class: 'tut-btns' },
+        el('button', { class: 'btn', onclick: () => close(true) }, 'Pular tutorial'),
+        i > 0 ? el('button', { class: 'btn', onclick: () => show(i - 1) }, '◀') : null,
+        el('button', { class: 'btn btn-ok', onclick: () => { if (vfin) { vfin(); return; } show(i + 1); } }, i === STEPS.length - 1 ? 'COMEÇAR ▶' : 'PRÓXIMO ▶')));
+    root.append(ring, card); place();
+    // reserva a altura final do cartão antes de digitar (evita pulos)
+    tx.innerHTML = st.d; place(); const hh = tx.offsetHeight; tx.style.minHeight = hh + 'px';
+    speak(tx, st.d, 1, av);
+  }
+  function place() {
+    if (!root) return; const st = STEPS[idx], ring = $('.tut-ring', root), card = $('.tut-card', root); if (!ring || !card) return;
+    const tg = st.sel && $(st.sel); const vw = innerWidth, vh = innerHeight, cw = card.offsetWidth, ch = card.offsetHeight;
+    if (tg && tg.offsetParent !== null) {
+      const r = tg.getBoundingClientRect(), p = 6, rx = Math.max(0, r.left - p), ry = Math.max(0, r.top - p), rw = Math.min(vw, r.width + p * 2), rh = Math.min(vh, r.height + p * 2);
+      Object.assign(ring.style, { display: 'block', left: rx + 'px', top: ry + 'px', width: rw + 'px', height: rh + 'px' });
+      // escolhe o canto/lado onde o cartão cobre MENOS o que está destacado
+      const xs = [8, Math.round((vw - cw) / 2), vw - cw - 8], ys = [8, Math.round((vh - ch) / 2), vh - ch - 8]; let best = null;
+      ys.forEach((y, yi) => xs.forEach((x, xi) => {
+        const ox = Math.max(0, Math.min(x + cw, rx + rw) - Math.max(x, rx)), oy = Math.max(0, Math.min(y + ch, ry + rh) - Math.max(y, ry)), ov = ox * oy + (xi === 1 && yi === 1 ? 1 : 0) + yi * 0.01;
+        if (!best || ov < best.ov) best = { x, y, ov };
+      }));
+      card.style.left = Math.max(8, best.x) + 'px'; card.style.top = Math.max(8, best.y) + 'px';
+    } else { ring.style.display = 'none'; card.style.top = Math.max(8, (vh - ch) / 2) + 'px'; card.style.left = Math.max(8, (vw - cw) / 2) + 'px'; }
+  }
+  T.start = function (force) { if (!G.state) return; if (!force && (G.state.flags.tutDone || !tipsOn())) return; G.pause('modal-tut'); show(0); };
+
+  /* ---------- dicas contextuais ---------- */
+  const queue = []; let cur = null;
+  function tip(key, title, html, ico) {
+    const s = G.state; if (!s || !tipsOn() || s.flags['tip_' + key]) return; s.flags['tip_' + key] = 1; queue.push({ title, html, ico }); next();
+  }
+  function next() {
+    if (cur || !queue.length) return; if (root || document.querySelector('.tv') || document.querySelector('#call-root.open') && queue[0].noCall) return;
+    const q = queue.shift(), host = $('#map-wrap') || document.body;
+    const av = el('div', { class: 'tut-av sm', html: chiefSVG() }), sp = el('span', { class: 'tut-say' });
+    cur = el('div', { class: 'tut-tip' }, av, el('div', { class: 'tut-tx' }, el('b', null, (q.ico || '') + ' ' + q.title), sp), el('button', { class: 'btn btn-ok', onclick: () => { if (vfin) vfin(); cur.remove(); cur = null; setTimeout(next, 600); } }, 'Entendi'));
+    host.append(cur); speak(sp, q.html, 1, av);
+  }
+  G.on('game:new', () => { queue.length = 0; if (cur) { cur.remove(); cur = null; } setTimeout(() => T.start(), 600); });
+  G.on('game:loaded', () => { queue.length = 0; if (cur) { cur.remove(); cur = null; } });
+  G.on('unit:dispatched', () => tip('disp', 'Unidade a caminho', 'A viatura segue pela rua até o local. Quanto mais rápido você despachar, melhor o resultado. No local ela trabalha até resolver.', '🚓'));
+  G.on('report:new', () => tip('rep', 'Relatório da ocorrência', 'Cada ocorrência encerrada gera um relatório: se deu certo você ganha dinheiro e reputação. Se falhar, perde. Veja tudo na aba Diário.', '📋'));
+  G.on('call:missed', () => tip('miss', 'Chamada perdida', 'Se você demora a atender, a pessoa desliga e a satisfação cai. Atenda rápido; o tempo só para depois que você atende.', '📵'));
+  G.on('day:start', () => {
+    const d = G.state && G.state.day; if (!d) return;
+    if (d === 2) tip('d2', 'Dia 2', 'Hoje aparecem mais tipos de ocorrência. Fique de olho na aba <b>Ocorrências</b> e nas cores: azul polícia, vermelho bombeiros, verde ambulância.', '📅');
+    if (d === 3) tip('d3', '🛒 Loja liberada', 'Compre <b>viaturas</b>, contrate <b>pessoal</b> e <b>equipamentos</b> (coletes, roupa de bombeiro…) que deixam as equipes mais rápidas. Também dá para contratar <b>atendentes automáticos</b>.', '🛒');
+  });
+  G.on('event:started', (e) => { const ev = e && (e.ev || e.event || e); const ty = ev && ev.type; if (ty === 'manifestacao') tip('prot', 'Protesto!', 'Há uma barra de <b>TENSÃO</b>: envie policiais suficientes para controlar a multidão. Pouca gente faz a situação piorar.', '📢'); else if (ty === 'apagao') tip('apagao', 'Apagão!', 'A cidade ficou sem luz e vão surgir <b>várias ocorrências</b> ao mesmo tempo. Priorize o que é mais grave. O upgrade Gerador encurta apagões.', '🔦'); else if (ty === 'sobrenatural') tip('occ', 'Ocorrências estranhas…', 'Coisas esquisitas na região do casarão, cemitério e lago. Atenda com calma: as pessoas ficam em pânico.', '👻'); });
+  G.on('pause:change', () => { if (!root) setTimeout(next, 300); });
+})();
+
+/* Conquistas — salvas no aparelho (valem para todos os jogos) */
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s), el = G.el;
+  const A = G.ach = {}, UI = G.ui;
+  const RC = { bronze: { n: 'Bronze', c: '#cd8a4b', $: 200 }, silver: { n: 'Prata', c: '#c5d0e0', $: 500 }, gold: { n: 'Ouro', c: '#ffd166', $: 1000 }, plat: { n: 'Platina', c: '#7ff0ff', $: 3000 } };
+  const C = (x) => (x.s.flags.achc = x.s.flags.achc || {}), tc = (x, k) => (C(x).t || {})[k] || 0;
+  const DS = (x, k) => (C(x).ds || {})[k] || 0, types = (x) => Object.keys(C(x).t || {}).length;
+  // [id, ícone, nome, descrição, raridade, meta, valor(x), secreta]
+  const L = [
+    ['call1', '📞', 'Alô, 911?', 'Atenda sua primeira chamada.', 'bronze', 1, x => x.t.answered || 0],
+    ['disp1', '🚓', 'Cavalaria a caminho', 'Despache sua primeira viatura.', 'bronze', 1, x => C(x).disp || 0],
+    ['save1', '✅', 'Missão cumprida', 'Resolva uma ocorrência com sucesso total.', 'bronze', 1, x => x.t.success || 0],
+    ['tut', '🎓', 'Aluno aplicado', 'Passe pelo tutorial com o Chefe Tavares.', 'bronze', 1, x => x.s.flags.tutDone ? 1 : 0],
+    ['news1', '📺', 'Furo de reportagem', 'Assista ao Jornal da Noite.', 'bronze', 1, x => C(x).news || 0],
+    ['trace1', '📡', 'Rastreador', 'Rastreie uma chamada.', 'bronze', 1, x => C(x).trace || 0],
+    ['trace10', '🛰', 'Mestre da triangulação', 'Rastreie 10 chamadas.', 'silver', 10, x => C(x).trace || 0],
+    ['perf1', '🎯', 'Chamada perfeita', 'Registre uma chamada com endereço, categoria e perguntas todos certos.', 'bronze', 1, x => C(x).perfect || 0],
+    ['perf15', '👂', 'Ouvido de ouro', '15 chamadas perfeitas.', 'silver', 15, x => C(x).perfect || 0],
+    ['ans25', '☎️', 'Voz calma', 'Atenda 25 chamadas.', 'bronze', 25, x => x.t.answered || 0],
+    ['ans100', '🎧', 'Telefonista profissional', 'Atenda 100 chamadas.', 'silver', 100, x => x.t.answered || 0],
+    ['ans300', '📡', 'Central lendária', 'Atenda 300 chamadas.', 'gold', 300, x => x.t.answered || 0],
+    ['suc10', '🦸', 'Herói local', '10 ocorrências resolvidas com sucesso.', 'bronze', 10, x => x.t.success || 0],
+    ['suc50', '🏅', 'Herói da cidade', '50 sucessos.', 'silver', 50, x => x.t.success || 0],
+    ['suc150', '👼', 'Anjo da guarda', '150 sucessos.', 'gold', 150, x => x.t.success || 0],
+    ['pol15', '🚔', 'Lei e ordem', '15 sucessos da polícia.', 'silver', 15, x => DS(x, 'police')],
+    ['fir15', '🚒', 'Chamas sob controle', '15 sucessos dos bombeiros.', 'silver', 15, x => DS(x, 'fire')],
+    ['med15', '🚑', 'Vida em primeiro lugar', '15 sucessos médicos.', 'silver', 15, x => DS(x, 'medical')],
+    ['tri', '👑', 'Tríplice coroa', '25 sucessos em cada área: polícia, bombeiros e saúde.', 'gold', 25, x => Math.min(DS(x, 'police'), DS(x, 'fire'), DS(x, 'medical'))],
+    ['fast1', '⚡', 'Relâmpago', 'Chegue ao local em até 4 minutos.', 'bronze', 1, x => C(x).fast || 0],
+    ['fast20', '⏱', 'Tempo é vida', '20 atendimentos em até 4 minutos.', 'silver', 20, x => C(x).fast || 0],
+    ['str5', '🔥', 'Embalado', '5 sucessos seguidos.', 'bronze', 5, x => C(x).best || 0],
+    ['str10', '🔥', 'Imparável', '10 sucessos seguidos.', 'silver', 10, x => C(x).best || 0],
+    ['str20', '🌟', 'Invicto', '20 sucessos seguidos.', 'gold', 20, x => C(x).best || 0],
+    ['big1', '🚨', 'Grande ocorrência', 'Resolva com sucesso uma ocorrência de gravidade 4 ou 5.', 'silver', 1, x => C(x).big || 0],
+    ['prank3', '🕵️', 'Caça-trotes', 'Descarte corretamente 3 chamadas sem emergência.', 'bronze', 3, x => C(x).prank || 0],
+    ['day5', '📅', 'Primeira semana', 'Chegue ao dia 5.', 'bronze', 5, x => x.s.day],
+    ['day10', '🗓', 'Veterano', 'Chegue ao dia 10.', 'silver', 10, x => x.s.day],
+    ['day20', '🎖', 'Lenda da central', 'Chegue ao dia 20.', 'gold', 20, x => x.s.day],
+    ['won', '🏆', 'Campanha concluída', 'Comande a central por 30 dias.', 'plat', 1, x => x.s.flags.won ? 1 : 0],
+    ['legend', '💎', 'Cidade a salvo', 'Conclua a campanha com reputação 80 ou mais.', 'plat', 1, x => x.s.flags.won && x.s.rep >= 80 ? 1 : 0],
+    ['pday1', '🌙', 'Dia perfeito', 'Termine um dia (3+ atendidas) sem falhas nem chamadas perdidas.', 'silver', 1, x => C(x).pd || 0],
+    ['pday5', '✨', 'Cinco dias impecáveis', '5 dias perfeitos.', 'gold', 5, x => C(x).pd || 0],
+    ['rep90', '⭐', 'Reputação de ouro', 'Alcance 90% de reputação.', 'gold', 90, x => Math.round(x.s.rep)],
+    ['cash30', '💰', 'Caixa forte', 'Tenha $ 30.000 em caixa.', 'bronze', 30000, x => Math.round(x.s.money)],
+    ['cash80', '🏦', 'Cofre cheio', 'Tenha $ 80.000 em caixa.', 'silver', 80000, x => Math.round(x.s.money)],
+    ['cash200', '🤑', 'Prefeito invejoso', 'Tenha $ 200.000 em caixa.', 'gold', 200000, x => Math.round(x.s.money)],
+    ['fleet12', '🚙', 'Frota crescendo', 'Tenha 12 viaturas.', 'silver', 12, x => x.s.units.length],
+    ['fleet20', '🚛', 'Império de viaturas', 'Tenha 20 viaturas.', 'gold', 20, x => x.s.units.length],
+    ['gear10', '🦺', 'Bem equipado', 'Compre 10 equipamentos.', 'bronze', 10, x => x.s.units.reduce((a, u) => a + Object.keys(u.gear || {}).length, 0)],
+    ['gear30', '🛡', 'Arsenal completo', 'Compre 30 equipamentos.', 'silver', 30, x => x.s.units.reduce((a, u) => a + Object.keys(u.gear || {}).length, 0)],
+    ['op1', '🎧', 'Delegando', 'Contrate um atendente automático.', 'bronze', 1, x => (x.s.operators || []).length],
+    ['op5', '🏢', 'Call center', 'Tenha 5 atendentes automáticos.', 'gold', 5, x => (x.s.operators || []).length],
+    ['auto', '🤖', 'Piloto automático', 'Ligue a gestão automática.', 'silver', 1, x => x.s.auto && x.s.auto.on ? 1 : 0],
+    ['prot', '📢', 'Mediador', 'Disperse um protesto.', 'silver', 1, x => C(x).prot || 0],
+    ['blk', '🔦', 'Luz no fim do túnel', 'Sobreviva a um apagão.', 'silver', 1, x => C(x).blk || 0],
+    ['xmas5', '🎄', 'Espírito natalino', 'Resolva 5 ocorrências de Natal.', 'silver', 5, x => C(x).xmas || 0],
+    ['occ3', '👻', 'Caça-fantasmas', 'Resolva 3 ocorrências sobrenaturais.', 'silver', 3, x => C(x).occ || 0],
+    ['var20', '📚', 'Enciclopédia 911', 'Resolva 20 tipos diferentes de ocorrência.', 'silver', 20, x => types(x)],
+    ['var40', '🧠', 'Já vi de tudo', 'Resolva 40 tipos diferentes.', 'gold', 40, x => types(x)],
+    ['beach', '🏖', 'Salva-vidas', 'Resgate um afogado na praia.', 'bronze', 1, x => tc(x, 'afogamento_praia')],
+    ['gado', '🐄', 'Xerife do campo', 'Resolva um roubo de gado.', 'bronze', 1, x => tc(x, 'roubo_gado')],
+    ['ufo', '🛸', 'Eles estão entre nós', 'Resolva a ocorrência do OVNI no lago.', 'gold', 1, x => tc(x, 'ovni_lago'), 1],
+    ['santa', '🎅', 'Ho ho ho!', 'Atenda a ocorrência do Papai Noel.', 'silver', 1, x => tc(x, 'papai_noel'), 1],
+    ['exor', '✝️', 'Exorcista', 'Resolva uma possessão.', 'gold', 1, x => tc(x, 'possessao'), 1],
+    ['fail1', '🩹', 'Aprendendo com os erros', 'Sofra sua primeira falha.', 'bronze', 1, x => x.t.failed || 0, 1],
+    ['miss1', '📵', 'Esqueceu o telefone?', 'Perca uma chamada.', 'bronze', 1, x => x.t.missed || 0, 1]
+  ];
+  const ACH = L.map(a => ({ id: a[0], ic: a[1], n: a[2], d: a[3], r: a[4], goal: a[5], val: a[6], sec: !!a[7] }));
+  A.list = ACH;
+
+  /* ---------- armazenamento global ---------- */
+  let store = { u: {}, b: {} };
+  try { const r = localStorage.getItem('ph911_ach'); if (r) store = Object.assign(store, JSON.parse(r)); } catch (e) { }
+  const persist = () => { try { localStorage.setItem('ph911_ach', JSON.stringify(store)); } catch (e) { } };
+  A.count = () => Object.keys(store.u).length;
+
+  /* ---------- contadores por partida ---------- */
+  const cnt = () => { const s = G.state; if (!s) return null; const c = s.flags.achc = s.flags.achc || {}; c.t = c.t || {}; c.ds = c.ds || {}; return c; };
+  G.on('unit:dispatched', () => { const c = cnt(); if (c) { c.disp = (c.disp || 0) + 1; check(); } });
+  G.on('call:traced', () => { const c = cnt(); if (c) { c.trace = (c.trace || 0) + 1; check(); } });
+  G.on('news:viewed', () => { const c = cnt(); if (c) { c.news = (c.news || 0) + 1; check(); } });
+  G.on('call:resolved', (e) => { const c = cnt(); if (!c || !e || !e.call || !e.result) return; const r = e.result, k = e.call;
+    if (k.incidentId) { if (r.addressOK && r.categoryOK && r.qScore >= 1) c.perfect = (c.perfect || 0) + 1; } else if (r.categoryOK && !r.hungUp) c.prank = (c.prank || 0) + 1; check(); });
+  G.on('incident:failed', () => { const c = cnt(); if (c) { c.streak = 0; check(); } });
+  G.on('incident:resolved', (e) => { const c = cnt(); if (!c || !e || !e.inc || !e.report) return; const inc = e.inc, rp = e.report;
+    if (rp.result === 'success') {
+      c.streak = (c.streak || 0) + 1; c.best = Math.max(c.best || 0, c.streak); c.ds[inc.dept] = (c.ds[inc.dept] || 0) + 1; c.t[inc.type] = (c.t[inc.type] || 0) + 1;
+      if (rp.responseMin != null && rp.responseMin <= 4) c.fast = (c.fast || 0) + 1; if ((inc.severity || 0) >= 4) c.big = (c.big || 0) + 1;
+      const ty = (G.incidentTypes || {})[inc.type] || {}; if (ty.xmas) c.xmas = (c.xmas || 0) + 1; if (ty.occult) c.occ = (c.occ || 0) + 1;
+    } else c.streak = 0;
+    check(); });
+  G.on('event:ended', (e) => { const c = cnt(); const ev = e && e.ev; if (!c || !ev) return;
+    if (ev.type === 'manifestacao' && ev.endedHow === 'dispersado') c.prot = (c.prot || 0) + 1; if (ev.type === 'apagao') c.blk = (c.blk || 0) + 1; check(); });
+  G.on('day:end', () => setTimeout(() => { const s = G.state, c = cnt(); const d = s && s.daySummary; if (!c || !d) return; c.pdd = c.pdd || {};
+    if (!c.pdd[d.day] && !d.failed && !d.missed && d.answered >= 3) { c.pdd[d.day] = 1; c.pd = (c.pd || 0) + 1; } check(); }, 60));
+  ['day:start', 'hr:changed', 'campaign:won', 'game:loaded', 'rep:change', 'econ:change', 'call:answered', 'call:missed'].forEach(ev => G.on(ev, () => check()));
+  G.on('game:new', () => { queue.length = 0; });
+
+  /* ---------- verificação ---------- */
+  let pend = 0;
+  function check() { if (pend) return; pend = setTimeout(run, 400); }
+  function run() {
+    pend = 0; const s = G.state; if (!s) return; const x = { s, t: s.stats.total || {} }; let dirty = false;
+    ACH.forEach(a => {
+      let v = 0; try { v = a.val(x) || 0; } catch (e) { v = 0; }
+      if (store.u[a.id]) return;
+      if (v > (store.b[a.id] || 0)) { store.b[a.id] = Math.min(v, a.goal); dirty = true; }
+      if (v >= a.goal) { store.u[a.id] = Date.now(); dirty = true; unlock(a); }
+    });
+    if (dirty) persist();
+  }
+  /* ---------- aviso na tela ---------- */
+  const queue = []; let showing = false;
+  function unlock(a) {
+    const r = RC[a.r]; if (G.state && G.running && !G.state.gameOver) { try { G.econ.add(r.$, 'Conquista: ' + a.n); } catch (e) { } }
+    queue.push(a); pump();
+  }
+  function pump() {
+    if (showing || !queue.length) return; showing = true; const a = queue.shift(), r = RC[a.r];
+    const t = el('div', { class: 'ach-toast ' + a.r }, el('div', { class: 'ach-ic' }, a.ic), el('div', { class: 'ach-tx' }, el('small', null, '🏆 CONQUISTA DESBLOQUEADA · ' + r.n.toUpperCase()), el('b', null, a.n), el('span', null, a.d + '  +$' + r.$)));
+    document.body.append(t); fanfare(a.r);
+    setTimeout(() => { t.classList.add('out'); setTimeout(() => { t.remove(); showing = false; pump(); }, 500); }, 4200);
+  }
+  let vac = null;
+  function fanfare(rar) {
+    try {
+      if (G.state && G.state.settings.sound === false) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; vac = vac || new AC(); if (vac.state === 'suspended') vac.resume();
+      const seq = rar === 'plat' ? [523, 659, 784, 1047, 1319, 1568] : rar === 'gold' ? [523, 659, 784, 1047, 1319] : rar === 'silver' ? [523, 659, 784, 1047] : [523, 659, 784];
+      seq.forEach((f, i) => { const t = vac.currentTime + i * .1, o = vac.createOscillator(), g = vac.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.09, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .42); o.connect(g); g.connect(vac.destination); o.start(t); o.stop(t + .45); });
+    } catch (e) { }
+  }
+
+  /* ---------- tela de conquistas ---------- */
+  A.open = function () {
+    let filter = 'all'; const tot = ACH.length;
+    const m = UI.modal({ title: '🏆 CONQUISTAS', pause: false, id: 'ach', wide: true, body: (b) => { build(b); } });
+    function build(b) {
+      b.innerHTML = ''; const n = A.count(), pct = Math.round(n / tot * 100);
+      const rc = { bronze: 0, silver: 0, gold: 0, plat: 0 }; ACH.forEach(a => { if (store.u[a.id]) rc[a.r]++; });
+      b.append(el('div', { class: 'ach-head' }, el('div', { class: 'ach-big' }, n + ' / ' + tot, el('small', null, pct + '% completo')), el('div', { class: 'ach-bar' }, el('u', { style: 'width:' + pct + '%' })),
+        el('div', { class: 'ach-medals' }, ['plat', 'gold', 'silver', 'bronze'].map(k => el('span', { style: 'color:' + RC[k].c }, '● ' + rc[k] + ' ' + RC[k].n)))));
+      b.append(el('div', { class: 'ach-tabs' }, [['all', 'Todas'], ['got', 'Desbloqueadas'], ['lock', 'Bloqueadas']].map(([k, t]) => el('button', { class: 'chip' + (filter === k ? ' on' : ''), onclick: () => { filter = k; build(b); } }, t))));
+      const g = el('div', { class: 'ach-grid' });
+      ACH.filter(a => filter === 'all' || (filter === 'got') === !!store.u[a.id]).sort((a, b2) => (store.u[b2.id] ? 1 : 0) - (store.u[a.id] ? 1 : 0)).forEach(a => {
+        const got = store.u[a.id], r = RC[a.r], hide = a.sec && !got, bst = Math.min(a.goal, store.b[a.id] || 0);
+        g.append(el('div', { class: 'ach-card ' + (got ? 'got ' : 'lock ') + a.r, style: '--rc:' + r.c },
+          el('div', { class: 'ach-ic' }, hide ? '❓' : a.ic),
+          el('div', { class: 'ach-tx' }, el('b', null, hide ? 'Conquista secreta' : a.n), el('span', null, hide ? 'Continue jogando para descobrir…' : a.d),
+            got ? el('em', null, '✔ ' + new Date(got).toLocaleDateString('pt-BR') + ' · ' + r.n) : (!hide && a.goal > 1 ? el('i', { class: 'ach-pb' }, el('u', { style: 'width:' + Math.round(bst / a.goal * 100) + '%' }), el('s', null, (a.goal >= 1000 ? Math.round(bst / 1000) + 'k' : bst) + '/' + (a.goal >= 1000 ? a.goal / 1000 + 'k' : a.goal))) : el('em', null, r.n)))));
+      }); b.append(g);
+    }
+  };
+})();
+</script></body></html>
