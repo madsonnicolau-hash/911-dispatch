@@ -1879,7 +1879,7 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
     } else if (c.status === 'hold') { C.active().forEach(a => { a.status = 'hold'; }); c.status = 'active'; }
     current = c.id; minimized = false; render(); G.emit('calls:changed');
   };
-  C.close = () => { minimized = true; render(); };
+  C.close = () => { if (G.voice) G.voice.stop(); minimized = true; render(); };
 
   /* ---------- perguntas ---------- */
   function ask(c, key) {
@@ -1942,16 +1942,18 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
     ctx.textAlign = 'right'; ctx.font = '9px monospace'; ctx.fillStyle = 'rgba(210,235,255,.7)'; ctx.fillText(Math.round(p * 100) + '%', W - 8, H - 14);
     if (now < T.dur + 900) { if (c.status === 'active') requestAnimationFrame(() => drawTrace(c)); else c.tracing = null; } else finishTrace(c);
   }
+  function speakCaller(c, t) { if (G.voice) G.voice.say(t, { g: c.caller.gender, mood: c.caller.mood, age: c.caller.age, seed: c.caller.avatarSeed }); }
   function flushReply(c) {
     if (!c.pendingReply || performance.now() < c.replyAt) return false;
     const r = c.pendingReply; c.pendingReply = null;
-    if (r === true) { c.transcript.push({ who: 'caller', text: c.opener }); }
-    else { c.transcript.push({ who: 'caller', text: r.text }); if (r.reveal && c.replyKey && Q[c.replyKey] && Q[c.replyKey].k && !c.discovered.includes(Q[c.replyKey].k)) { c.discovered.push(Q[c.replyKey].k); const inc = c.incidentId && G.incById(c.incidentId); if (inc) { inc.intel[Q[c.replyKey].k] = true; if (['people', 'fire_size', 'conscious'].includes(Q[c.replyKey].k)) inc.needKnown = true; } } }
+    if (r === true) { c.transcript.push({ who: 'caller', text: c.opener }); speakCaller(c, c.opener); }
+    else { c.transcript.push({ who: 'caller', text: r.text }); speakCaller(c, r.text); if (r.reveal && c.replyKey && Q[c.replyKey] && Q[c.replyKey].k && !c.discovered.includes(Q[c.replyKey].k)) { c.discovered.push(Q[c.replyKey].k); const inc = c.incidentId && G.incById(c.incidentId); if (inc) { inc.intel[Q[c.replyKey].k] = true; if (['people', 'fire_size', 'conscious'].includes(Q[c.replyKey].k)) inc.needKnown = true; } } }
     c.replyKey = null;
     if (c.patience <= 0 && c.status === 'active') { c.transcript.push({ who: 'sys', text: c.caller.name.split(' ')[0] + ' desligou o telefone.' }); hangup(c, true); }
     return true;
   }
   function hangup(c, byCaller) {
+    if (G.voice) G.voice.stop();
     if (c.status === 'done' || c.status === 'missed') return; const wasInc = c.kind === 'incident';
     c.status = byCaller ? 'missed' : 'done'; if (current === c.id) { current = null; }
     if (byCaller || wasInc) { if (wasInc) G.emit('call:missed', { call: c }); } G.emit('calls:changed'); render();
@@ -1967,7 +1969,7 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
     const categoryOK = inc ? !!inc.need[category] : (category === 'none' || category === 'prank');
     const ess = inc ? ESSENTIAL[inc.dept] : [], got = ess.filter(k => c.discovered.includes(k) || (k === 'address' && addressOK)).length, qScore = ess.length ? got / ess.length : 1;
     const result = { address: addrText, addressOK, pos: found ? { x: found.x, y: found.y } : null, category, categoryOK, priority, discovered: c.discovered.slice(), qScore, durationMin: G.now() - c.answeredAt, hungUp: false };
-    c.status = 'done'; c.result = result; current = null; G.sfx('ok');
+    if (G.voice) G.voice.stop(); c.status = 'done'; c.result = result; current = null; G.sfx('ok');
     G.emit('call:resolved', { call: c, result });
     const msg = inc ? ['Endereço ' + (addressOK ? 'correto ✓' : 'INCORRETO ✗'), 'Categoria ' + (categoryOK ? 'correta ✓' : 'errada ✗'), 'Perguntas essenciais ' + got + '/' + ess.length].join(' · ') : (categoryOK ? 'Chamada encerrada corretamente ✓' : 'Despacho indevido ✗');
     G.notify('Chamada #' + c.number + ' registrada — ' + msg, { type: addressOK && categoryOK || !inc && categoryOK ? 'good' : 'warn' });
@@ -2535,7 +2537,7 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
     const stage = el('div', { class: 'tv-stage' }, el('div', { class: 'tv-bg' }), el('div', { class: 'tv-desk' }, av), el('div', { class: 'tv-bug' }, el('span', null, 'PH'), 'NEWS 24h', clock), el('div', { class: 'tv-right' }, el('div', { class: 'tv-screen' }, cv, el('div', { class: 'tv-live' }, '● AO VIVO'), el('div', { class: 'tv-ill' }, 'IMAGENS ILUSTRATIVAS')), el('div', { class: 'tv-lower' }, tag, head, name)), sub);
     const box = el('div', { class: 'tv' }, stage, el('div', { class: 'tv-ticker' }, el('div', { class: 'tv-ticker-in' }, ticker + '   •   ' + ticker)), el('div', { class: 'tv-ctl' }, skip, nxt), intro);
     root.append(box); G.sfx && G.sfx('ring');
-    let i = -1, seg = null, t0 = 0, text = '', shown = 0, holdAt = 0, raf = 0, closed = false, timer = 0, lastDraw = 0, ac = null, lastBlip = 0;
+    let spDone = true, dub = false, i = -1, seg = null, t0 = 0, text = '', shown = 0, holdAt = 0, raf = 0, closed = false, timer = 0, lastDraw = 0, ac = null, lastBlip = 0;
     G.mapPaused = true;
     const soundOn = () => !(s.settings && s.settings.sound === false);
     function blip(ch, who) {
@@ -2549,21 +2551,22 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
       box.classList.remove('wipe'); void box.offsetWidth; box.classList.add('wipe'); G.sfx && G.sfx('pickup');
       tag.textContent = seg.tag; tag.className = 'tv-tag ' + (seg.fail ? 'bad' : ''); head.textContent = seg.head; name.textContent = ANCH[seg.who].name + ' · apresentadora(or)'.replace('apresentadora(or)', seg.who ? 'apresentador' : 'apresentadora');
       av.forEach((a, k) => a.classList.toggle('talk', k === seg.who)); stage.classList.toggle('alt', !!seg.who);
-      text = seg.text; shown = 0; t0 = performance.now(); holdAt = 0; sub.textContent = ''; nxt.textContent = i === script.length - 1 ? 'ENCERRAR ▶' : 'PRÓXIMO ▶';
+      text = seg.text; shown = 0; spDone = true; dub = !!(G.voice && G.voice.enabled()); if (dub) { spDone = false; G.voice.say(text, { g: seg.who ? 'm' : 'f', style: 'news', seed: seg.who ? 3 : 7 }, { onend: () => { spDone = true; } }); } else if (G.voice) G.voice.stop();
+      t0 = performance.now(); holdAt = 0; sub.textContent = ''; nxt.textContent = i === script.length - 1 ? 'ENCERRAR ▶' : 'PRÓXIMO ▶';
       stage.querySelector('.tv-lower').classList.remove('in'); void stage.offsetWidth; stage.querySelector('.tv-lower').classList.add('in');
     }
-    function next() { if (shown < text.length) { shown = text.length; sub.textContent = text; av.forEach(a => a.classList.remove('talk')); holdAt = performance.now() - 1000; return; } show(i + 1); }
+    function next() { if (shown < text.length) { if (dub && G.voice) G.voice.stop(); spDone = true; shown = text.length; sub.textContent = text; av.forEach(a => a.classList.remove('talk')); holdAt = performance.now() - 1000; return; } show(i + 1); }
     function loop(now) {
       if (closed) return; const t = now - t0;
       try { if (seg) {
         if (now - lastDraw > 33) { lastDraw = now; drawScene(cv, seg, t, stats); }
-        const want = Math.min(text.length, Math.floor(t / 30)); if (want > shown) { for (let k = shown; k < want; k++) if (k % 2 === 0) blip(text[k], seg.who); shown = want; sub.textContent = text.slice(0, shown); }
-        if (shown >= text.length) { av.forEach(a => a.classList.remove('talk')); if (!holdAt) holdAt = now; else if (now - holdAt > 2400) show(i + 1); }
+        const want = Math.min(text.length, Math.floor(t / (dub ? 64 : 30))); if (want > shown) { for (let k = shown; k < want; k++) if (!dub && k % 2 === 0) blip(text[k], seg.who); shown = want; sub.textContent = text.slice(0, shown); }
+        if (shown >= text.length) { av.forEach(a => a.classList.remove('talk')); if (!holdAt) holdAt = now; else if (now - holdAt > (dub ? 1100 : 2400) && spDone) show(i + 1); }
       } } catch (e) { console.warn('news', e); }
       raf = requestAnimationFrame(loop);
     }
     timer = setTimeout(() => { intro.classList.add('out'); show(0); raf = requestAnimationFrame(loop); setTimeout(() => intro.remove(), 700); }, 2400);
-    function end() { if (closed) return; closed = true; G.mapPaused = false; try { ac && ac.close(); } catch (e) { } cancelAnimationFrame(raf); clearTimeout(timer); box.classList.add('fadeout'); setTimeout(() => { box.remove(); G.resume(pauseId); done(); }, 350); }
+    function end() { if (closed) return; closed = true; if (G.voice) G.voice.stop(); G.mapPaused = false; try { ac && ac.close(); } catch (e) { } cancelAnimationFrame(raf); clearTimeout(timer); box.classList.add('fadeout'); setTimeout(() => { box.remove(); G.resume(pauseId); done(); }, 350); }
     document.addEventListener('keydown', function esc(e) { if (closed) { document.removeEventListener('keydown', esc); return; } if (e.key === 'Escape') end(); if (e.key === ' ' || e.key === 'Enter') next(); });
   };
 })();
@@ -2601,7 +2604,7 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   function settings() {
     const s = G.state ? G.state.settings : (G.defaults = G.defaults || { sound: true, tips: true });
     const row = (k, t) => el('label', { class: 'chk big' }, el('input', { type: 'checkbox', checked: s[k] !== false ? '' : null, onchange: e => { s[k] = e.target.checked; if (k === 'bgm' && G.music) G.music.refresh(); } }), ' ' + t);
-    UI.modal({ title: 'CONFIGURAÇÕES', pause: false, id: 'set', body: (b) => b.append(row('sound', 'Som e efeitos'), row('bgm', '🎵 Música de fundo'), row('tips', 'Tutorial e dicas'), row('routes', 'Mostrar rotas das viaturas no mapa'), row('news', '📺 Jornal da Noite no fim do dia')) });
+    UI.modal({ title: 'CONFIGURAÇÕES', pause: false, id: 'set', body: (b) => b.append(row('sound', 'Som e efeitos'), row('bgm', '🎵 Música de fundo'), row('dub', '🗣 Dublagem (vozes dos personagens)'), row('tips', 'Tutorial e dicas'), row('routes', 'Mostrar rotas das viaturas no mapa'), row('news', '📺 Jornal da Noite no fim do dia')) });
   }
   function loadMenu(fromTitle) {
     const saves = G.listSaves(); const m = UI.modal({ title: 'CARREGAR JOGO', pause: !!G.state && !fromTitle, id: 'load', body: (b) => {
@@ -2765,14 +2768,14 @@ h3{margin:10px 0 2px;font-size:12px;letter-spacing:1.5px;color:var(--dim);text-t
   }
   // revela o HTML aos poucos; devolve função que termina na hora
   function speak(box, html, who, avEl, onDone) {
-    clearInterval(vtimer); box.innerHTML = html;
+    clearInterval(vtimer); box.innerHTML = html; const dub = !!(G.voice && G.voice.enabled()); if (dub) G.voice.say(html, { g: 'm', style: 'chief' }); else if (G.voice) G.voice.stop();
     const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), nodes = []; let n; while ((n = w.nextNode())) nodes.push({ n, full: n.nodeValue });
     const total = nodes.reduce((a, x) => a + x.full.length, 0); let shown = 0; nodes.forEach(x => x.n.nodeValue = '');
     const paint = () => { let left = shown; nodes.forEach(x => { const k = Math.max(0, Math.min(x.full.length, left)); x.n.nodeValue = x.full.slice(0, k); left -= x.full.length; }); };
-    G.voiceOn = true; avEl && avEl.classList.add('talk');
-    const fin = () => { clearInterval(vtimer); shown = total; paint(); avEl && avEl.classList.remove('talk'); G.voiceOn = false; vfin = null; onDone && onDone(); };
-    vfin = fin;
-    vtimer = setInterval(() => { shown += 1; const ch = (() => { let c = shown, r = ' '; for (const x of nodes) { if (c <= x.full.length) { r = x.full[c - 1] || ' '; break; } c -= x.full.length; } return r; })(); if (shown % 2 === 0) blip(ch, who); paint(); if (shown >= total) fin(); }, 26);
+    avEl && avEl.classList.add('talk');
+    const fin = (skip) => { clearInterval(vtimer); if (skip === true && G.voice) G.voice.stop(); shown = total; paint(); avEl && avEl.classList.remove('talk'); vfin = null; onDone && onDone(); };
+    vfin = () => fin(true);
+    vtimer = setInterval(() => { shown += 1; const ch = (() => { let c = shown, r = ' '; for (const x of nodes) { if (c <= x.full.length) { r = x.full[c - 1] || ' '; break; } c -= x.full.length; } return r; })(); if (!dub && shown % 2 === 0) blip(ch, who); paint(); if (shown >= total) fin(false); }, dub ? 58 : 26);
     return fin;
   }
   const NW = () => G.news || {};
@@ -2805,7 +2808,7 @@ ${eye(82)}${eye(118)}
   const tipsOn = () => !(G.state && G.state.settings && G.state.settings.tips === false);
 
   function close(finish) {
-    clearInterval(vtimer); G.voiceOn = false; vfin = null;
+    clearInterval(vtimer); if (G.voice) G.voice.stop(); vfin = null;
     if (root) { root.remove(); root = null; } if (cleanup) { cleanup(); cleanup = null; }
     G.resume('modal-tut'); if (finish && G.state) G.state.flags.tutDone = true;
   }
@@ -3026,5 +3029,54 @@ ${eye(82)}${eye(118)}
       }); b.append(g);
     }
   };
+})();
+
+/* Dublagem: o jogo fala usando as vozes pt-BR do próprio aparelho (speechSynthesis) */
+(function () {
+  'use strict';
+  const V = G.voice = {};
+  const SS = window.speechSynthesis, UT = window.SpeechSynthesisUtterance;
+  let voices = [], cur = null, guard = 0, active = 0;
+  function load() { try { voices = (SS.getVoices() || []).filter(v => /^pt/i.test(v.lang)); } catch (e) { voices = []; } }
+  if (SS) { load(); try { SS.addEventListener('voiceschanged', load); } catch (e) { SS.onvoiceschanged = load; } }
+  V.supported = () => !!(SS && UT);
+  V.enabled = () => V.supported() && !(G.state && G.state.settings && G.state.settings.dub === false);
+  function pickVoice(g) {
+    if (!voices.length) load(); if (!voices.length) return null;
+    const br = voices.filter(v => /pt[-_]BR/i.test(v.lang)), pool = br.length ? br : voices;
+    const re = g === 'f' ? /maria|francisca|luciana|vit[oó]ria|fernanda|female|feminin|camila|thalita/i : /daniel|felipe|ricardo|male|masculin|antonio|eduardo/i;
+    return pool.find(v => re.test(v.name)) || pool.find(v => !(g === 'f' ? /daniel|felipe|ricardo|antonio|eduardo/i : /maria|francisca|luciana|vit[oó]ria|fernanda|camila|thalita/i).test(v.name)) || pool[0];
+  }
+  function clean(t) {
+    let whisper = false, cry = false;
+    t = String(t || '').replace(/<[^>]+>/g, ' ');
+    t = t.replace(/\((sussurrando)[^)]*\)/i, () => { whisper = true; return ''; }).replace(/\((chorando|soluçando)[^)]*\)/i, () => { cry = true; return ''; });
+    t = t.replace(/\([^)]*\)/g, ' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}▶◀✓✗•·→]/gu, ' ');
+    t = t.replace(/\b911\b/g, 'nove um um').replace(/\$\s?([\d.,]+)/g, '$1 dólares').replace(/\b(\d{1,2}):00\b/g, '$1 horas').replace(/\b(\d{1,2}):(\d{2})\b/g, '$1 e $2').replace(/\.{3,}/g, '…').replace(/\s+/g, ' ').trim();
+    return { text: t, whisper, cry };
+  }
+  V.stop = function () { clearTimeout(guard); if (cur) { const c = cur; cur = null; c._stopped = true; if (c._started) active = Math.max(0, active - 1); G.voiceOn = active > 0; } try { SS && SS.cancel(); } catch (e) { } };
+  /* p: { g:'f'|'m'|'F'|'M', mood, age, seed, style } ; o: { onend } */
+  V.say = function (text, p, o) {
+    o = o || {}; p = p || {}; V.stop(); if (!V.enabled()) { o.onend && setTimeout(o.onend, 0); return false; }
+    const c = clean(text); if (!/[a-zA-ZÀ-ú0-9]/.test(c.text)) { o.onend && setTimeout(o.onend, 0); return false; }
+    const g = /^f/i.test(p.g || 'f') ? 'f' : 'm', mood = c.cry ? 'sad' : (p.mood || 'calm'), age = p.age || 35, sd = ((p.seed || 0) % 9) - 4;
+    let pitch = g === 'f' ? 1.22 : 0.74, rate = 1.0, vol = 1;
+    pitch += sd * 0.025; rate += sd * 0.012;
+    if (mood === 'panic') { rate *= 1.22; pitch += .12; } else if (mood === 'nervous') { rate *= 1.1; pitch += .05; } else if (mood === 'angry') { rate *= 1.08; pitch -= .1; } else if (mood === 'sad') { rate *= .84; pitch -= .08; vol = .9; } else if (mood === 'confused') rate *= .93;
+    if (age > 60) { rate *= .92; pitch -= .1; } else if (age < 25) pitch += .08;
+    if (p.style === 'news') { rate = 1.02; pitch += g === 'f' ? -.05 : .05; } if (p.style === 'chief') { rate = .98; pitch = .62; }
+    if (c.whisper) { vol = .45; rate *= .9; }
+    const u = new UT(c.text); u.lang = 'pt-BR'; const v = pickVoice(g); if (v) u.voice = v;
+    u.pitch = Math.max(.1, Math.min(2, pitch)); u.rate = Math.max(.5, Math.min(1.6, rate)); u.volume = vol;
+    let done = false; const fin = () => { if (done) return; done = true; clearTimeout(guard); if (cur === u) cur = null; if (u._started) { active = Math.max(0, active - 1); G.voiceOn = active > 0; u._started = false; } if (!u._stopped) o.onend && o.onend(); };
+    u.onstart = () => { if (!u._started && !u._stopped) { u._started = true; active++; G.voiceOn = true; } };
+    u.onend = fin; u.onerror = fin; cur = u;
+    // Android/WebView às vezes não dispara onend: trava de segurança
+    guard = setTimeout(fin, Math.min(30000, c.text.length * 95 / u.rate + 2500));
+    try { SS.resume(); SS.speak(u); } catch (e) { fin(); return false; }
+    return true;
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) V.stop(); });
 })();
 </script></body></html>
